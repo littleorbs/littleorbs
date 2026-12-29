@@ -1,12 +1,14 @@
 
 /* =====================================
    LITTLEORBS ADMIN DASHBOARD
-   FIREBASE PRODUCT MANAGEMENT
+   FIREBASE PRODUCT + ORDER MANAGEMENT
 ===================================== */
 
 let products = [];
-let unsubscribeProducts = null;
+let orders = [];
 
+let unsubscribeProducts = null;
+let unsubscribeOrders = null;
 
 // =====================================
 // HELPER
@@ -22,13 +24,11 @@ function escapeHTML(value) {
     })[char]);
 }
 
-
 // =====================================
 // LOAD PRODUCTS FROM FIREBASE
 // =====================================
 
 function displayProducts() {
-
     const container = document.getElementById("admin-products");
 
     if (!container || unsubscribeProducts) return;
@@ -37,45 +37,37 @@ function displayProducts() {
 
     unsubscribeProducts = db.collection("products")
         .onSnapshot(snapshot => {
-
             products = snapshot.docs.map(doc => ({
                 id: doc.id,
                 ...doc.data()
             }));
 
             renderProducts();
-
         }, error => {
-
             console.error("Product Loading Error:", error);
-
             container.innerHTML =
                 "<p>Unable to load products. Check Firestore permissions.</p>";
-
         });
 }
-
 
 // =====================================
 // RENDER PRODUCTS
 // =====================================
 
 function renderProducts() {
-
     const container = document.getElementById("admin-products");
+
+    if (!container) return;
 
     container.innerHTML = "";
 
     if (products.length === 0) {
-
         container.innerHTML = "<p>No products available.</p>";
-
         updateStatistics();
         return;
     }
 
     products.forEach((product, index) => {
-
         const imageHTML = product.image
             ? `<img src="${escapeHTML(product.image)}"
                 style="width:150px;height:150px;object-fit:cover;border-radius:10px;"
@@ -83,67 +75,56 @@ function renderProducts() {
             : "<p>No Image</p>";
 
         container.innerHTML += `
-
             <div class="admin-product">
-
                 ${imageHTML}
 
                 <h3>${escapeHTML(product.name)}</h3>
 
                 <p>Price: Rs. ${Number(product.price) || 0}</p>
-
                 <p>Stock: ${Number(product.stock) || 0}</p>
-
                 <p>Category: ${escapeHTML(product.category || "garden")}</p>
-
                 <p>Description: ${escapeHTML(product.description || "")}</p>
 
-                <button onclick="editProduct(${index})">
-                    Edit
-                </button>
-
-                <button onclick="deleteProduct(${index})">
-                    Delete
-                </button>
-
+                <button onclick="editProduct(${index})">Edit</button>
+                <button onclick="deleteProduct(${index})">Delete</button>
             </div>
-
         `;
-
     });
 
     updateStatistics();
 }
-
 
 // =====================================
 // PRODUCT STATISTICS
 // =====================================
 
 function updateStatistics() {
+    const totalProducts = document.getElementById("total-products");
+    const totalStock = document.getElementById("total-stock");
+    const outOfStock = document.getElementById("out-of-stock");
 
-    document.getElementById("total-products").textContent =
-        products.length;
+    if (totalProducts) {
+        totalProducts.textContent = products.length;
+    }
 
-    document.getElementById("total-stock").textContent =
-        products.reduce((total, product) =>
-            total + Number(product.stock || 0), 0
+    if (totalStock) {
+        totalStock.textContent = products.reduce(
+            (total, product) => total + Number(product.stock || 0), 0
         );
+    }
 
-    document.getElementById("out-of-stock").textContent =
-        products.filter(product =>
-            Number(product.stock) === 0
+    if (outOfStock) {
+        outOfStock.textContent = products.filter(
+            product => Number(product.stock) === 0
         ).length;
-
+    }
 }
-
 
 // =====================================
 // ADD PRODUCT
 // =====================================
 
 async function addProduct() {
-
     const name = document.getElementById("product-name").value.trim();
     const priceInput = document.getElementById("product-price").value;
     const stockInput = document.getElementById("product-stock").value;
@@ -204,7 +185,6 @@ async function addProduct() {
     };
 
     try {
-
         await db.collection("products").add(newProduct);
 
         document.getElementById("product-name").value = "";
@@ -215,23 +195,17 @@ async function addProduct() {
         document.getElementById("product-image").value = "";
 
         alert("Product added successfully!");
-
     } catch (error) {
-
         console.error("Add Product Error:", error);
-
         alert("Product could not be added. Check Firestore permissions.");
-
     }
 }
-
 
 // =====================================
 // EDIT PRODUCT
 // =====================================
 
 async function editProduct(index) {
-
     const product = products[index];
 
     if (!product) return;
@@ -317,29 +291,22 @@ async function editProduct(index) {
     };
 
     try {
-
         await db.collection("products")
             .doc(product.id)
             .update(updatedProduct);
 
         alert("Product updated successfully!");
-
     } catch (error) {
-
         console.error("Edit Product Error:", error);
-
         alert("Product could not be updated. Check Firestore permissions.");
-
     }
 }
-
 
 // =====================================
 // DELETE PRODUCT
 // =====================================
 
 async function deleteProduct(index) {
-
     const product = products[index];
 
     if (!product) return;
@@ -349,189 +316,233 @@ async function deleteProduct(index) {
     }
 
     try {
-
         await db.collection("products")
             .doc(product.id)
             .delete();
 
         alert("Product deleted successfully!");
-
     } catch (error) {
-
         console.error("Delete Product Error:", error);
-
         alert("Product could not be deleted. Check Firestore permissions.");
-
     }
 }
 
-
 // =====================================
-// CUSTOMER ORDERS MANAGEMENT
-// LOCAL STORAGE - TEMPORARY
+// LOAD ORDERS FROM FIREBASE
 // =====================================
 
 function displayOrders() {
+    const container = document.getElementById("admin-orders");
 
+    if (!container || unsubscribeOrders) return;
+
+    container.innerHTML = "<p>Loading orders...</p>";
+
+    unsubscribeOrders = db.collection("orders")
+        .onSnapshot(snapshot => {
+            orders = snapshot.docs.map(doc => ({
+                id: doc.id,
+                ...doc.data()
+            }));
+
+            // Newest orders first
+            orders.sort((a, b) => {
+                const dateA = a.createdAt && a.createdAt.toDate
+                    ? a.createdAt.toDate().getTime()
+                    : 0;
+
+                const dateB = b.createdAt && b.createdAt.toDate
+                    ? b.createdAt.toDate().getTime()
+                    : 0;
+
+                return dateB - dateA;
+            });
+
+            renderOrders();
+        }, error => {
+            console.error("Order Loading Error:", error);
+
+            container.innerHTML =
+                "<p>Unable to load orders. Check Firestore permissions.</p>";
+        });
+}
+
+// =====================================
+// FORMAT ORDER DATE
+// =====================================
+
+function formatOrderDate(timestamp) {
+    if (!timestamp || typeof timestamp.toDate !== "function") {
+        return "Date unavailable";
+    }
+
+    return timestamp.toDate().toLocaleString();
+}
+
+// =====================================
+// ORDER STATISTICS
+// =====================================
+
+function updateOrderStatistics() {
+    const totalOrders = document.getElementById("total-orders");
+    const pendingOrders = document.getElementById("pending-orders");
+    const completedOrders = document.getElementById("completed-orders");
+
+    if (totalOrders) {
+        totalOrders.textContent = orders.length;
+    }
+
+    if (pendingOrders) {
+        pendingOrders.textContent = orders.filter(
+            order => order.status === "Pending"
+        ).length;
+    }
+
+    if (completedOrders) {
+        completedOrders.textContent = orders.filter(
+            order => order.status === "Completed"
+        ).length;
+    }
+}
+
+// =====================================
+// RENDER ORDERS
+// =====================================
+
+function renderOrders() {
     const container = document.getElementById("admin-orders");
 
     if (!container) return;
 
-    let orders = JSON.parse(
-        localStorage.getItem("littleOrbsOrders")
-    ) || [];
-
-    document.getElementById("total-orders").textContent =
-        orders.length;
-
-    document.getElementById("pending-orders").textContent =
-        orders.filter(order => order.status === "Pending").length;
-
-    document.getElementById("completed-orders").textContent =
-        orders.filter(order => order.status === "Completed").length;
-
     container.innerHTML = "";
+
+    updateOrderStatistics();
 
     if (orders.length === 0) {
         container.innerHTML = "<p>No orders yet.</p>";
         return;
     }
 
-    orders.slice().reverse().forEach(order => {
-
+    orders.forEach(order => {
         const itemsHTML = (order.items || []).map(item => `
             <p>
                 ${escapeHTML(item.name)}
                 x ${Number(item.quantity) || 0}
-                - Rs. ${(Number(item.price) || 0) *
-                (Number(item.quantity) || 0)}
+                - Rs. ${
+                    ((Number(item.price) || 0) *
+                    (Number(item.quantity) || 0)).toLocaleString()
+                }
             </p>
         `).join("");
 
-        const id = Number(order.id);
+        const orderElement = document.createElement("div");
+        orderElement.className = "admin-order";
 
-        container.innerHTML += `
+        orderElement.innerHTML = `
+            <h3>Order #${escapeHTML(order.id)}</h3>
 
-            <div class="admin-order">
+            <p><strong>Customer:</strong>
+                ${escapeHTML(order.customerName)}
+            </p>
 
-                <h3>Order #${escapeHTML(order.id)}</h3>
+            <p><strong>Phone:</strong>
+                ${escapeHTML(order.customerPhone)}
+            </p>
 
-                <p><strong>Customer:</strong>
-                    ${escapeHTML(order.customerName)}
-                </p>
+            <p><strong>Address:</strong>
+                ${escapeHTML(order.customerAddress)}
+            </p>
 
-                <p><strong>Phone:</strong>
-                    ${escapeHTML(order.customerPhone)}
-                </p>
+            <p><strong>Date:</strong>
+                ${escapeHTML(formatOrderDate(order.createdAt))}
+            </p>
 
-                <p><strong>Address:</strong>
-                    ${escapeHTML(order.customerAddress)}
-                </p>
+            <hr>
 
-                <p><strong>Date:</strong>
-                    ${escapeHTML(order.date)}
-                </p>
+            <h4>Ordered Products</h4>
 
-                <hr>
+            ${itemsHTML}
 
-                <h4>Ordered Products</h4>
+            <h3>Total: Rs. ${Number(order.total || 0).toLocaleString()}</h3>
 
-                ${itemsHTML}
+            <label>Order Status:</label>
 
-                <h3>Total: Rs. ${Number(order.total) || 0}</h3>
+            <select class="order-status">
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
 
-                <label>Order Status:</label>
-
-                <select onchange="changeOrderStatus(${id}, this.value)">
-
-                    <option value="Pending"
-                        ${order.status === "Pending" ? "selected" : ""}>
-                        Pending
-                    </option>
-
-                    <option value="Processing"
-                        ${order.status === "Processing" ? "selected" : ""}>
-                        Processing
-                    </option>
-
-                    <option value="Completed"
-                        ${order.status === "Completed" ? "selected" : ""}>
-                        Completed
-                    </option>
-
-                    <option value="Cancelled"
-                        ${order.status === "Cancelled" ? "selected" : ""}>
-                        Cancelled
-                    </option>
-
-                </select>
-
-                <button onclick="deleteOrder(${id})">
-                    Delete Order
-                </button>
-
-            </div>
-
+            <button type="button" class="delete-order-button">
+                Delete Order
+            </button>
         `;
 
+        const statusSelect = orderElement.querySelector(".order-status");
+        statusSelect.value = order.status || "Pending";
+
+        statusSelect.addEventListener("change", function() {
+            changeOrderStatus(order.id, this.value);
+        });
+
+        orderElement.querySelector(".delete-order-button")
+            .addEventListener("click", function() {
+                deleteOrder(order.id);
+            });
+
+        container.appendChild(orderElement);
     });
-
 }
-
 
 // =====================================
 // CHANGE ORDER STATUS
 // =====================================
 
-function changeOrderStatus(id, newStatus) {
+async function changeOrderStatus(id, newStatus) {
+    const allowedStatuses = [
+        "Pending",
+        "Processing",
+        "Completed",
+        "Cancelled"
+    ];
 
-    let orders = JSON.parse(
-        localStorage.getItem("littleOrbsOrders")
-    ) || [];
-
-    const order = orders.find(order => order.id === id);
-
-    if (order) {
-
-        order.status = newStatus;
-
-        localStorage.setItem(
-            "littleOrbsOrders",
-            JSON.stringify(orders)
-        );
-
-        displayOrders();
-
-        alert("Order status updated!");
-
+    if (!allowedStatuses.includes(newStatus)) {
+        alert("Invalid order status!");
+        return;
     }
 
-}
+    try {
+        await db.collection("orders")
+            .doc(id)
+            .update({
+                status: newStatus
+            });
 
+        alert("Order status updated!");
+    } catch (error) {
+        console.error("Change Order Status Error:", error);
+        alert("Order status could not be updated.");
+    }
+}
 
 // =====================================
 // DELETE ORDER
 // =====================================
 
-function deleteOrder(id) {
-
+async function deleteOrder(id) {
     if (!confirm("Are you sure you want to delete this order?")) {
         return;
     }
 
-    let orders = JSON.parse(
-        localStorage.getItem("littleOrbsOrders")
-    ) || [];
+    try {
+        await db.collection("orders")
+            .doc(id)
+            .delete();
 
-    orders = orders.filter(order => order.id !== id);
-
-    localStorage.setItem(
-        "littleOrbsOrders",
-        JSON.stringify(orders)
-    );
-
-    displayOrders();
-
-    alert("Order deleted!");
-
+        alert("Order deleted successfully!");
+    } catch (error) {
+        console.error("Delete Order Error:", error);
+        alert("Order could not be deleted.");
+    }
 }
