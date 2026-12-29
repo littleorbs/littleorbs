@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LittleOrbs | Discover Your Little World</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <a href="index.html" class="logo">
+            LittleOrbs<span>.</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#shop">Collection</a>
+            <a href="#about">Our Story</a>
+            <a href="#contact">Contact</a>
+            <a href="#cart" class="nav-cart">Cart 🛒</a>
+        </nav>
+
+    </header>
+
+
+    <!-- PRODUCT DETAILS -->
+    <section id="product-details" style="display:none;">
+
+        <button class="back-button" onclick="closeProduct()">
+            ← Back to Shop
+        </button>
+
+        <div class="product-detail-content">
+
+            <img id="detail-image" src="" alt="Product">
+
+            <div class="detail-info">
+
+                <h1 id="detail-name"></h1>
+                <h2 id="detail-price"></h2>
+                <p id="detail-description"></p>
+
+                <button id="detail-add-button" class="order-button">
+                    Add to Cart 🛒
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN WEBSITE -->
+    <div id="main-content">
+
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    ✦ LITTLE THINGS, BIG BEAUTY
+                </span>
+
+                <h1>
+                    A Little Piece<br>
+                    Of <span>Nature.</span>
+                </h1>
+
+                <p>
+                    Discover magical miniature gardens
+                    and bring a little touch of nature
+                    into your everyday life.
+                </p>
+
+                <a href="#shop" class="shop-button">
+                    Explore Collection →
+                </a>
+
+            </div>
+
+            <div class="hero-decoration"></div>
+
+        </section>
+
+
+        <!-- SHOP -->
+        <section id="shop" class="shop">
+
+            <div class="section-heading">
+
+                <span>EXPLORE OUR WORLD</span>
+
+                <h2>Our Collection</h2>
+
+                <p>Beautiful little worlds, made with love.</p>
+
+            </div>
+
+
+            <div class="shop-tools">
+
+                <input
+                    type="text"
+                    id="product-search"
+                    placeholder="🔍 Search products..."
+                    oninput="filterProducts()"
+                >
+
+                <div class="category-buttons">
+
+                    <button onclick="filterCategory('all')">All</button>
+                    <button onclick="filterCategory('garden')">Gardens</button>
+                    <button onclick="filterCategory('green')">Green</button>
+                    <button onclick="filterCategory('forest')">Forest</button>
+
+                </div>
+
+            </div>
+
+
+            <p id="no-products" style="display:none;">
+                No products found.
+            </p>
+
+            <div class="products" id="products-container"></div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section id="about" class="about-section">
+
+            <div class="about-image"></div>
+
+            <div class="about-content">
+
+                <span>OUR LITTLE STORY</span>
+
+                <h2>
+                    Small Worlds.<br>
+                    Endless Beauty.
+                </h2>
+
+                <p>
+                    At LittleOrbs, we believe that even the
+                    smallest things can bring happiness.
+                    We create beautiful miniature worlds
+                    inspired by the magic of nature.
+                </p>
+
+                <a href="#shop" class="shop-button">
+                    Discover More →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CART -->
+        <section id="cart" class="shop">
+
+            <div class="section-heading">
+
+                <span>YOUR LITTLE SELECTION</span>
+
+                <h2>Your Shopping Cart 🛒</h2>
+
+            </div>
+
+            <div id="cart-items"></div>
+
+            <h3>
+                Total: <span id="cart-total">Rs. 0</span>
+            </h3>
+
+            <button class="clear-cart-button" onclick="clearCart()">
+                Clear Cart
+            </button>
+
+        </section>
+
+
+        <!-- CHECKOUT -->
+        <section id="checkout" class="shop checkout-section">
+
+            <div class="section-heading">
+
+                <span>ALMOST THERE</span>
+
+                <h2>Complete Your Order 🌿</h2>
+
+                <p>Fill in your details to place your order.</p>
+
+            </div>
+
+
+            <form id="order-form">
+
+                <div class="checkout-layout">
+
+
+                    <!-- LEFT SIDE: BANK TRANSFER -->
+                    <div class="payment-box">
+
+                        <h3>💳 Bank Transfer</h3>
+
+                        <p>
+                            Please transfer your order total
+                            to the following bank account.
+                        </p>
+
+
+                        <div class="bank-details">
+
+                            <p>
+                                Bank Name:
+                                <strong>YOUR BANK</strong>
+                            </p>
+
+                            <p>
+                                Account Name:
+                                <strong>ACCOUNT NAME</strong>
+                            </p>
+
+                            <p>
+                                Branch:
+                                <strong>YOUR BRANCH</strong>
+                            </p>
+
+                            <p>
+                                Account Number:
+                                <strong>0000000000</strong>
+                            </p>
+
+                        </div>
+
+
+                        <p class="payment-note">
+                            Please transfer the payment to the
+                            account above before placing your order.
+                        </p>
+
+                    </div>
+
+
+                    <!-- RIGHT SIDE: DELIVERY DETAILS -->
+                    <div class="customer-details">
+
+                        <h3>📦 Delivery Details</h3>
+
+
+                        <input
+                            type="text"
+                            id="customer-name"
+                            placeholder="Your Full Name"
+                            required
+                        >
+
+
+                        <input
+                            type="tel"
+                            id="customer-phone"
+                            placeholder="Your Phone Number"
+                            required
+                        >
+
+
+                        <textarea
+                            id="customer-address"
+                            placeholder="Your Delivery Address"
+                            required
+                        ></textarea>
+
+
+                        <!-- ORDER BUTTON -->
+                        <button type="submit" class="order-button">
+                            Send Order via WhatsApp
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section id="contact" class="contact-section">
+
+            <span>LET'S CONNECT</span>
+
+            <h2>We'd Love To Hear From You.</h2>
+
+            <p>contact.littleorbs@gmail.com</p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <a href="index.html" class="logo">
+                LittleOrbs<span>.</span>
+            </a>
+
+            <p>Small Worlds. Endless Beauty.</p>
+
+            <small>
+                © 2026 LittleOrbs. All Rights Reserved.
+            </small>
+
+        </footer>
+
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="firebase.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

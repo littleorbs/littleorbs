@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LittleOrbs | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">LittleOrbs Admin.</div>
+
+        <nav>
+            <a href="index.html">View Website</a>
+        </nav>
+    </header>
+
+
+    <!-- LOGIN SECTION -->
+    <section id="login-section" class="shop">
+
+        <h1>Admin Login 🌿</h1>
+
+        <p>Login to manage your LittleOrbs store.</p>
+
+        <div class="admin-form">
+
+            <input
+                type="email"
+                id="admin-email"
+                placeholder="Admin Email"
+                autocomplete="username"
+                required
+            >
+
+            <input
+                type="password"
+                id="admin-password"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button
+                type="button"
+                onclick="adminLogin()"
+            >
+                Login
+            </button>
+
+            <p id="login-message"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADMIN DASHBOARD -->
+    <section
+        id="dashboard-section"
+        class="shop"
+        style="display: none;"
+    >
+
+        <h1>Admin Dashboard 🌿</h1>
+
+        <p>Manage your LittleOrbs store.</p>
+
+        <button
+            type="button"
+            onclick="adminLogout()"
+        >
+            Logout
+        </button>
+
+
+        <!-- ================================= -->
+        <!-- PRODUCT MANAGEMENT -->
+        <!-- ================================= -->
+
+        <h2>Product Management</h2>
+
+
+        <!-- PRODUCT STATISTICS -->
+        <div class="admin-stats">
+
+            <div class="stat-card">
+                <h3>Total Products</h3>
+                <p id="total-products">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Stock</h3>
+                <p id="total-stock">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Out of Stock</h3>
+                <p id="out-of-stock">0</p>
+            </div>
+
+        </div>
+
+
+        <!-- ADD PRODUCT FORM -->
+        <div class="admin-form">
+
+            <h2>Add New Product</h2>
+
+            <input
+                type="text"
+                id="product-name"
+                placeholder="Product Name"
+                required
+            >
+
+            <input
+                type="number"
+                id="product-price"
+                placeholder="Product Price (Rs.)"
+                min="1"
+                required
+            >
+
+            <input
+                type="number"
+                id="product-stock"
+                placeholder="Product Stock"
+                min="0"
+                required
+            >
+
+
+            <!-- CATEGORY -->
+            <label for="product-category">
+                Product Category
+            </label>
+
+            <select id="product-category">
+
+                <option value="garden">
+                    Gardens
+                </option>
+
+                <option value="green">
+                    Green
+                </option>
+
+                <option value="forest">
+                    Forest
+                </option>
+
+            </select>
+
+
+            <!-- DESCRIPTION -->
+            <label for="product-description">
+                Product Description
+            </label>
+
+            <textarea
+                id="product-description"
+                placeholder="Write product description..."
+                rows="4"
+                required
+            ></textarea>
+
+
+            <!-- IMAGE URL -->
+            <label for="product-image">
+                Product Image URL
+            </label>
+
+            <input
+                type="url"
+                id="product-image"
+                placeholder="https://example.com/image.jpg"
+            >
+
+            <p>
+                Add a direct image URL. Firebase Storage is not required.
+            </p>
+
+
+            <!-- ADD BUTTON -->
+            <button
+                type="button"
+                onclick="addProduct()"
+            >
+                Add Product
+            </button>
+
+        </div>
+
+
+        <!-- ALL PRODUCTS -->
+        <h2>All Products</h2>
+
+        <div id="admin-products">
+
+            <!-- Products appear here -->
+
+        </div>
+
+
+        <hr>
+
+
+        <!-- ================================= -->
+        <!-- CUSTOMER ORDERS -->
+        <!-- ================================= -->
+
+        <h2>Customer Orders 📦</h2>
+
+
+        <!-- ORDER STATISTICS -->
+        <div class="order-stats">
+
+            <div class="stat-card">
+
+                <h3>Total Orders</h3>
+
+                <p id="total-orders">0</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Pending Orders</h3>
+
+                <p id="pending-orders">0</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Completed Orders</h3>
+
+                <p id="completed-orders">0</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ORDERS LIST -->
+        <div id="admin-orders">
+
+            <!-- Orders appear here -->
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- FIREBASE SDK -->
+    <!-- ================================= -->
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+
+    <!-- FIREBASE CONFIGURATION -->
+    <script src="firebase.js"></script>
+
+
+    <!-- ADMIN JAVASCRIPT -->
+    <script src="admin.js"></script>
+
+
+    <!-- LOGIN JAVASCRIPT -->
+    <script src="login.js"></script>
+
+</body>
+
+</html>
