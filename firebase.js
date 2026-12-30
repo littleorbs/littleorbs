@@ -43,3 +43,7 @@ console.log("LittleOrbs Firebase Connected!");
 console.log("LittleOrbs Authentication Connected!");
 console.log("Firebase object:", typeof firebase);
 console.log("Firebase Auth:", typeof window.auth);
+alert("FIREBASE.JS LOADED!");
+
+console.log("Firebase object:", typeof firebase);
+console.log("Firebase Auth:", typeof window.auth);
