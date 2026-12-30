@@ -1,7 +1,8 @@
 
 // =====================================
 // LITTLEORBS WEBSITE
-// FIREBASE PRODUCTS + FIREBASE ORDERS
+// FIREBASE PRODUCTS + CUSTOMER ORDERS
+// CUSTOMER AUTHENTICATION
 // =====================================
 
 // CART
@@ -67,6 +68,26 @@ function loadProductsFromFirebase() {
             alert("Products could not load. Please check Firebase settings.");
         }
     );
+}
+
+// =====================================
+// CUSTOMER AUTH HEADER
+// =====================================
+
+function updateCustomerHeader(user) {
+    const loginLink = document.getElementById("account-login-link");
+    const registerLink = document.getElementById("account-register-link");
+    const accountLink = document.getElementById("my-account-link");
+
+    if (user) {
+        if (loginLink) loginLink.style.display = "none";
+        if (registerLink) registerLink.style.display = "none";
+        if (accountLink) accountLink.style.display = "inline-block";
+    } else {
+        if (loginLink) loginLink.style.display = "inline-block";
+        if (registerLink) registerLink.style.display = "inline-block";
+        if (accountLink) accountLink.style.display = "none";
+    }
 }
 
 // =====================================
@@ -298,7 +319,7 @@ function closeProduct() {
 
 // =====================================
 // CUSTOMER ORDER SYSTEM
-// SAVE ORDERS TO FIREBASE
+// FIREBASE + AUTHENTICATION
 // =====================================
 
 const orderForm = document.getElementById("order-form");
@@ -306,6 +327,24 @@ const orderForm = document.getElementById("order-form");
 if (orderForm) {
     orderForm.addEventListener("submit", async function(event) {
         event.preventDefault();
+
+        const submitButton = orderForm.querySelector('[type="submit"]');
+        const checkoutMessage = document.getElementById("checkout-message");
+
+        // CHECK LOGIN
+        const user = auth.currentUser;
+
+        if (!user) {
+            if (checkoutMessage) {
+                checkoutMessage.style.color = "#b45309";
+                checkoutMessage.textContent =
+                    "Please login to your account before placing an order.";
+            }
+
+            alert("Please login to your account first.");
+            window.location.href = "login.html";
+            return;
+        }
 
         const customerName =
             document.getElementById("customer-name").value.trim();
@@ -326,16 +365,20 @@ if (orderForm) {
             return;
         }
 
-        // Check current product stock
+        // CHECK CURRENT STOCK
         for (const item of cart) {
             const product = products.find(p => p.name === item.name);
 
             if (!product || item.quantity > Number(product.stock)) {
-                alert(item.name + " does not have enough stock. Please update your cart.");
+                alert(
+                    item.name +
+                    " does not have enough stock. Please update your cart."
+                );
                 return;
             }
         }
 
+        // PREPARE ORDER ITEMS
         const orderItems = cart.map(item => ({
             name: item.name,
             price: Number(item.price),
@@ -347,19 +390,20 @@ if (orderForm) {
             0
         );
 
-        const submitButton = orderForm.querySelector('[type="submit"]');
-
         if (submitButton) {
             submitButton.disabled = true;
             submitButton.textContent = "Submitting Order...";
         }
 
-        // Open a blank tab during the user action so the browser
-        // is less likely to block WhatsApp after the Firebase save.
-        const whatsappWindow = window.open("about:blank", "_blank");
+        if (checkoutMessage) {
+            checkoutMessage.style.color = "#315c3b";
+            checkoutMessage.textContent = "Submitting your order...";
+        }
 
         try {
+            // CREATE ORDER
             const order = {
+                userId: user.uid,
                 customerName,
                 customerPhone,
                 customerAddress,
@@ -372,51 +416,34 @@ if (orderForm) {
             // SAVE TO FIRESTORE
             const orderRef = await db.collection("orders").add(order);
 
-            // WHATSAPP MESSAGE
-            let message = "🌿 LITTLEORBS - NEW ORDER\n\n";
-
-            message += "Order ID: " + orderRef.id + "\n";
-            message += "Customer: " + customerName + "\n";
-            message += "Phone: " + customerPhone + "\n";
-            message += "Address: " + customerAddress + "\n\n";
-            message += "ORDER DETAILS:\n";
-
-            orderItems.forEach(item => {
-                message += item.name + " x " + item.quantity;
-                message += " = Rs. " +
-                    (item.price * item.quantity).toLocaleString() + "\n";
-            });
-
-            message += "\nTOTAL: Rs. " + total.toLocaleString();
-
-            const whatsappNumber = "94783711090";
-
-            const whatsappURL =
-                "https://wa.me/" + whatsappNumber +
-                "?text=" + encodeURIComponent(message);
-
-            if (whatsappWindow) {
-                whatsappWindow.location.href = whatsappURL;
-            } else {
-                alert("Order saved! Your browser blocked the WhatsApp tab. Please open WhatsApp and contact the store.");
-            }
-
-            // Clear cart after successful order save
+            // CLEAR CART AFTER SUCCESS
             clearCart();
 
             orderForm.reset();
 
+            if (checkoutMessage) {
+                checkoutMessage.style.color = "#315c3b";
+                checkoutMessage.textContent =
+                    "Your order was placed successfully! Order ID: " +
+                    orderRef.id;
+            }
+
             alert(
-                "Your order was saved successfully!\n\n" +
+                "Your order was placed successfully!\n\n" +
                 "Order ID: " + orderRef.id +
-                "\nPlease send the order message through WhatsApp."
+                "\n\nYou can view your order in My Account."
             );
+
+            // GO TO CUSTOMER ACCOUNT
+            window.location.href = "account.html";
 
         } catch (error) {
             console.error("Order Save Error:", error);
 
-            if (whatsappWindow) {
-                whatsappWindow.close();
+            if (checkoutMessage) {
+                checkoutMessage.style.color = "red";
+                checkoutMessage.textContent =
+                    "Order could not be saved. Please try again.";
             }
 
             alert(
@@ -498,5 +525,18 @@ function filterCategory(category) {
 // WEBSITE START
 // =====================================
 
+// UPDATE CUSTOMER HEADER
+auth.onAuthStateChanged(function(user) {
+    updateCustomerHeader(user);
+
+    // Prefill customer name when logged in
+    const nameInput = document.getElementById("customer-name");
+
+    if (user && nameInput && user.displayName && !nameInput.value) {
+        nameInput.value = user.displayName;
+    }
+});
+
+// INITIALIZE WEBSITE
 updateCart();
 loadProductsFromFirebase();
