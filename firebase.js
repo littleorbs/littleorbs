@@ -24,9 +24,5 @@ window.db = firebase.firestore();
 // AUTHENTICATION CONNECTION
 window.auth = firebase.auth();
 
-// GLOBAL REFERENCES
-const db = window.db;
-const auth = window.auth;
-
 console.log("LittleOrbs Firebase Connected!");
 console.log("LittleOrbs Authentication Connected!");
