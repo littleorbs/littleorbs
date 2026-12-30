@@ -10,6 +10,7 @@ let orders = [];
 let unsubscribeProducts = null;
 let unsubscribeOrders = null;
 
+
 // =====================================
 // HELPER
 // =====================================
@@ -23,6 +24,7 @@ function escapeHTML(value) {
         "'": "&#39;"
     })[char]);
 }
+
 
 // =====================================
 // LOAD PRODUCTS
@@ -46,9 +48,10 @@ function displayProducts() {
         }, error => {
             console.error("Product Loading Error:", error);
             container.innerHTML =
-                "<p>Unable to load products. Check Firestore permissions.</p>";
+                "<p>Unable to load products.</p>";
         });
 }
+
 
 // =====================================
 // RENDER PRODUCTS
@@ -94,6 +97,7 @@ function renderProducts() {
     updateStatistics();
 }
 
+
 // =====================================
 // PRODUCT STATISTICS
 // =====================================
@@ -119,6 +123,7 @@ function updateStatistics() {
         ).length;
     }
 }
+
 
 // =====================================
 // ADD PRODUCT
@@ -200,6 +205,7 @@ async function addProduct() {
         alert("Product could not be added. Check Firestore permissions.");
     }
 }
+
 
 // =====================================
 // EDIT PRODUCT
@@ -302,6 +308,7 @@ async function editProduct(index) {
     }
 }
 
+
 // =====================================
 // DELETE PRODUCT
 // =====================================
@@ -326,6 +333,7 @@ async function deleteProduct(index) {
         alert("Product could not be deleted. Check Firestore permissions.");
     }
 }
+
 
 // =====================================
 // LOAD ORDERS
@@ -366,6 +374,7 @@ function displayOrders() {
         });
 }
 
+
 // =====================================
 // FORMAT DATE
 // =====================================
@@ -377,6 +386,7 @@ function formatOrderDate(timestamp) {
 
     return timestamp.toDate().toLocaleString();
 }
+
 
 // =====================================
 // ORDER STATISTICS
@@ -404,6 +414,7 @@ function updateOrderStatistics() {
     }
 }
 
+
 // =====================================
 // ORDER STATUS CLASS
 // =====================================
@@ -418,6 +429,7 @@ function getOrderStatusClass(status) {
 
     return classes[status] || "pending";
 }
+
 
 // =====================================
 // RENDER SMALL ORDER CARDS
@@ -551,6 +563,7 @@ function renderOrders() {
     });
 }
 
+
 // =====================================
 // CHANGE ORDER STATUS
 // =====================================
@@ -581,6 +594,7 @@ async function changeOrderStatus(id, newStatus) {
         alert("Order status could not be updated.");
     }
 }
+
 
 // =====================================
 // DELETE ORDER
