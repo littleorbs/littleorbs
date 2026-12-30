@@ -75,9 +75,17 @@
 
     </section>
 
-    <!-- FIREBASE SDK -->
+    <!-- FIREBASE APP SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+    <!-- FIREBASE AUTH SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+    <!-- FIREBASE SDK TEST -->
+    <script>
+        alert("FIREBASE SDK STATUS: " + typeof firebase);
+        alert("FIREBASE AUTH SDK STATUS: " + typeof firebase.auth);
+    </script>
 
     <!-- LOGIN PAGE TEST -->
     <script>
@@ -85,7 +93,7 @@
     </script>
 
     <!-- FIREBASE CONNECTION -->
-    <script src="./firebase.js?v=11"></script>
+    <script src="./firebase.js?v=12"></script>
 
     <!-- FIREBASE AUTH TEST -->
     <script>
@@ -93,7 +101,7 @@
     </script>
 
     <!-- CUSTOMER LOGIN -->
-    <script src="./customer-login.js?v=11"></script>
+    <script src="./customer-login.js?v=12"></script>
 
 </body>
 
