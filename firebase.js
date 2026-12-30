@@ -5,7 +5,7 @@
 
 const firebaseConfig = {
 
-    apiKey: "AIzaSyD-F3RqtknBkneFW9SOXG1zfFwBJxBWniY",
+    apiKey: "AIzaSyD-FR3qtknBkneFW9SOXG1zfFwBJxBWniY",
 
     authDomain: "littleorbs-bf13d.firebaseapp.com",
 
