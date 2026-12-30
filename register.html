@@ -1,52 +1,141 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <title>LittleOrbs | Create Account</title>
     <title>LittleOrbs | Customer Registration</title>
 
-    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css">
 
     <!-- FIREBASE SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
-    <!-- FIREBASE CONFIGURATION -->
-    <script src="./firebase.js?v=1005"></script>
+    <!-- FIREBASE INITIALIZATION -->
+    <!-- Firebase Initialization -->
+<script>
+const firebaseConfig = {
+apiKey: "AIzaSyD-F3RqtknBkneFW9SOXG1zfFwBJxBWniY",
+@@ -36,123 +36,87 @@
+window.db = firebase.firestore();
+
+console.log("LITTLEORBS FIREBASE CONNECTED");
+            console.log("AUTH:", window.auth);
+            console.log("DATABASE:", window.db);
+
+} catch (error) {
+window.firebaseInitError = error.message;
+
+            console.error(
+                "FIREBASE INITIALIZATION ERROR:",
+                error
+            );
+            console.error("Firebase initialization error:", error);
+}
+</script>
 
 </head>
 
 <body>
 
-    <header>
+    <!-- HEADER -->
+<header>
 
+        <a href="index.html" class="logo">
+            LittleOrbs<span>.</span>
+        </a>
         <a href="index.html" class="logo">LittleOrbs</a>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="shop.html">Shop</a>
-            <a href="login.html">Login</a>
-        </nav>
+<nav>
+<a href="index.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="login.html">Login</a>
+</nav>
 
-    </header>
+</header>
 
+
+    <!-- CUSTOMER REGISTRATION -->
+    <section class="shop">
+
+        <h1>Create Your Account 🌿</h1>
+
+        <p>
+            Join LittleOrbs and discover your little world.
+        </p>
+
+        <div class="admin-form">
+
+            <label for="register-name">
+                Your Name
+            </label>
+
+            <input
+                type="text"
+                id="register-name"
+                placeholder="Enter your name"
+                autocomplete="name"
+                required
+            >
+
+            <label for="register-email">
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                id="register-email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+
+            <label for="register-password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="register-password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                minlength="6"
+                required
+            >
+
+            <label for="register-confirm-password">
+                Confirm Password
+            </label>
+
+            <input
+                type="password"
+                id="register-confirm-password"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+                minlength="6"
+                required
+            >
+
+            <button
+                type="button"
+                id="register-button"
+                onclick="registerCustomer()"
+            >
+                Create Account
+            </button>
+
+            <p id="register-message"></p>
     <main class="auth-container">
 
         <section class="auth-box">
 
             <h1>Create Account</h1>
-
             <p>Join the LittleOrbs community.</p>
 
-            <form id="register-form"
-                onsubmit="event.preventDefault(); registerCustomer();">
+            <form id="register-form" onsubmit="event.preventDefault(); registerCustomer();">
 
                 <label for="register-name">Full Name</label>
-
                 <input
                     type="text"
                     id="register-name"
@@ -55,7 +144,6 @@
                 >
 
                 <label for="register-email">Email Address</label>
-
                 <input
                     type="email"
                     id="register-email"
@@ -64,7 +152,6 @@
                 >
 
                 <label for="register-password">Password</label>
-
                 <input
                     type="password"
                     id="register-password"
@@ -73,10 +160,7 @@
                     required
                 >
 
-                <label for="register-confirm-password">
-                    Confirm Password
-                </label>
-
+                <label for="register-confirm-password">Confirm Password</label>
                 <input
                     type="password"
                     id="register-confirm-password"
@@ -93,17 +177,22 @@
 
             </form>
 
-            <p>
-                Already have an account?
+<p>
+Already have an account?
+                <a href="login.html">Login here</a>
                 <a href="login.html">Login</a>
-            </p>
+</p>
 
+        </div>
+
+    </section>
         </section>
 
     </main>
 
-    <!-- REGISTRATION SCRIPT -->
-    <script src="./register.js?v=1005"></script>
+    <!-- CUSTOMER REGISTRATION SCRIPT -->
+    <script src="./register.js?v=1003"></script>
+    <script src="./register.js?v=1002"></script>
 
 </body>
 
