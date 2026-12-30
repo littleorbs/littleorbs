@@ -1,89 +1,141 @@
-```javascript
+
 // =====================================
 // LITTLEORBS CUSTOMER LOGIN
 // =====================================
 
 window.customerLogin = async function () {
 
-    const email = document.getElementById("customer-email").value.trim();
-    const password = document.getElementById("customer-password").value;
-    const staySignedIn = document.getElementById("stay-signed-in").checked;
+    const email = document
+        .getElementById("customer-email")
+        .value.trim();
 
-    const message = document.getElementById("customer-login-message");
-    const button = document.getElementById("customer-login-button");
+    const password = document
+        .getElementById("customer-password")
+        .value;
 
-    message.style.color = "#315c3b";
+    const staySignedInElement =
+        document.getElementById("stay-signed-in");
+
+    const message =
+        document.getElementById("customer-login-message");
+
+    const button =
+        document.getElementById("customer-login-button");
+
+    // CHECK EMPTY FIELDS
 
     if (!email || !password) {
-        message.textContent = "Please enter your email and password.";
+
+        message.style.color = "red";
+
+        message.textContent =
+            "Please enter your email and password.";
+
         return;
     }
 
+    // CHECK FIREBASE
+
     if (!window.auth) {
+
         message.style.color = "red";
-        message.textContent = "Firebase Authentication is not connected.";
+
+        message.textContent =
+            "Firebase Authentication is not connected.";
+
+        console.error("Firebase Auth unavailable.");
+
         return;
     }
 
     button.disabled = true;
+
     button.textContent = "Logging in...";
+
+    message.textContent = "";
 
     try {
 
-        // LOGIN PERSISTENCE
-        if (staySignedIn) {
-            await window.auth.setPersistence(
-                firebase.auth.Auth.Persistence.LOCAL
-            );
-        } else {
-            await window.auth.setPersistence(
-                firebase.auth.Auth.Persistence.SESSION
-            );
-        }
+        // STAY SIGNED IN
 
-        // SIGN IN
-        const result = await window.auth.signInWithEmailAndPassword(
+        const staySignedIn = staySignedInElement
+            ? staySignedInElement.checked
+            : true;
+
+        const persistence = staySignedIn
+            ? firebase.auth.Auth.Persistence.LOCAL
+            : firebase.auth.Auth.Persistence.SESSION;
+
+        await window.auth.setPersistence(persistence);
+
+        // CUSTOMER LOGIN
+
+        await window.auth.signInWithEmailAndPassword(
             email,
             password
         );
 
-        console.log("LOGIN SUCCESS:", result.user.uid);
-
         message.style.color = "#315c3b";
+
         message.textContent = "Login successful!";
+
+        // OPEN ACCOUNT
 
         window.location.replace("account.html");
 
     } catch (error) {
 
-        console.error("LOGIN ERROR:", error);
+        console.error("Customer Login Error:", error);
 
         message.style.color = "red";
 
-        if (error.code === "auth/invalid-credential" ||
+        if (
+            error.code === "auth/invalid-credential" ||
             error.code === "auth/wrong-password" ||
-            error.code === "auth/user-not-found") {
+            error.code === "auth/user-not-found"
+        ) {
 
-            message.textContent = "Incorrect email or password.";
+            message.textContent =
+                "Incorrect email or password.";
 
-        } else if (error.code === "auth/invalid-email") {
+        } else if (
+            error.code === "auth/invalid-email"
+        ) {
 
-            message.textContent = "Please enter a valid email address.";
+            message.textContent =
+                "Please enter a valid email address.";
+
+        } else if (
+            error.code === "auth/network-request-failed"
+        ) {
+
+            message.textContent =
+                "Network error. Please check your internet connection.";
 
         } else {
 
             message.textContent =
-                (error.code || "ERROR") + ": " +
-                (error.message || "Unknown error");
+                "ERROR: " +
+                (error.code || "Unknown") +
+                " - " +
+                (error.message || "No message");
+
         }
 
     } finally {
 
         button.disabled = false;
+
         button.textContent = "Login";
 
     }
+
 };
 
-console.log("LITTLEORBS CUSTOMER LOGIN SCRIPT LOADED");
-```
+// =====================================
+// SCRIPT TEST
+// =====================================
+
+console.log(
+    "LITTLEORBS CUSTOMER LOGIN SCRIPT LOADED"
+);
