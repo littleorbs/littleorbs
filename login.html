@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,96 +9,116 @@
     <title>LittleOrbs | Customer Login</title>
 
     <link rel="stylesheet" href="style.css">
-
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
-    <!-- Firebase Initialization -->
-    <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyD-F3RqtknBkneFW9SOXG1zfFwBJxBWniY",
-            authDomain: "littleorbs-bf13d.firebaseapp.com",
-            projectId: "littleorbs-bf13d",
-            storageBucket: "littleorbs-bf13d.firebasestorage.app",
-            messagingSenderId: "991572847756",
-            appId: "1:991572847756:web:76f1cb73f7fa698aa39fa9",
-            measurementId: "G-LYKHE90MY3"
-        };
-
-        try {
-            if (!firebase.apps.length) {
-                firebase.initializeApp(firebaseConfig);
-            }
-
-            window.auth = firebase.auth();
-            window.db = firebase.firestore();
-
-            console.log("LITTLEORBS FIREBASE CONNECTED");
-        } catch (error) {
-            window.firebaseInitError = error.message;
-            console.error("Firebase initialization error:", error);
-        }
-    </script>
-
 </head>
 
 <body>
 
+    <!-- HEADER -->
     <header>
-        <a href="index.html" class="logo">LittleOrbs</a>
+
+        <a href="index.html" class="logo">
+            LittleOrbs<span>.</span>
+        </a>
 
         <nav>
             <a href="index.html">Home</a>
-            <a href="shop.html">Shop</a>
-            <a href="login.html">Login</a>
+            <a href="register.html">Create Account</a>
         </nav>
+
     </header>
 
-    <main class="auth-container">
+    <!-- CUSTOMER LOGIN -->
+    <section class="shop">
 
-        <section class="auth-box">
+        <h1>Welcome Back 🌿</h1>
 
-            <h1>Welcome Back</h1>
-            <p>Login to your LittleOrbs account.</p>
+        <p>Login to your LittleOrbs account.</p>
 
-            <form id="login-form">
+        <div class="admin-form">
 
-                <label for="login-email">Email Address</label>
-                <input
-                    type="email"
-                    id="login-email"
-                    placeholder="Enter your email"
-                    required
-                >
+            <label for="customer-email">Email Address</label>
 
-                <label for="login-password">Password</label>
-                <input
-                    type="password"
-                    id="login-password"
-                    placeholder="Enter your password"
-                    required
-                >
+            <input
+                type="email"
+                id="customer-email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
 
-                <p id="login-message"></p>
+            <label for="customer-password">Password</label>
 
-                <button type="submit" id="login-button">
-                    Login
-                </button>
+            <input
+                type="password"
+                id="customer-password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
 
-            </form>
+            <button
+                type="button"
+                id="customer-login-button"
+                onclick="customerLogin()"
+            >
+                Login
+            </button>
+
+            <p id="customer-login-message"></p>
 
             <p>
                 Don't have an account?
                 <a href="register.html">Create Account</a>
             </p>
 
-        </section>
+        </div>
 
-    </main>
+    </section>
 
-    <script src="./customer-login.js?v=1002"></script>
+    <!-- FIREBASE APP SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+    <!-- FIREBASE AUTH SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+    <!-- FIREBASE FIRESTORE SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+    <!-- FIREBASE CONNECTION -->
+    <script
+        src="https://littleorbs.github.io/littleorbs/firebase.js?v=1001"
+        onload="alert('FIREBASE FILE LOADED!')"
+        onerror="alert('FIREBASE FILE FAILED TO LOAD!')">
+    </script>
+
+    <!-- FIREBASE TEST -->
+    <script>
+
+        alert(
+            "FIREBASE TEST\n\n" +
+
+            "FIREBASE SDK: " +
+            typeof firebase + "\n\n" +
+
+            "FIREBASE AUTH SDK: " +
+            typeof firebase.auth + "\n\n" +
+
+            "WINDOW AUTH: " +
+            typeof window.auth + "\n\n" +
+
+            "FIRESTORE: " +
+            typeof window.db + "\n\n" +
+
+            "INITIALIZATION ERROR: " +
+            (window.firebaseInitError || "No initialization error reported")
+        );
+
+    </script>
+
+    <!-- CUSTOMER LOGIN -->
+    <script src="./customer-login.js?v=1001"></script>
 
 </body>
+
 </html>
+```
