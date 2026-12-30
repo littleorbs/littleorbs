@@ -52,6 +52,7 @@ function getStock(name) {
 function loadProductsFromFirebase() {
 
     db.collection("products").onSnapshot(
+
         function(snapshot) {
 
             products = [];
@@ -79,10 +80,15 @@ function loadProductsFromFirebase() {
             console.log("Products loaded from Firebase!");
 
         },
+
         function(error) {
+
             console.error("Firebase Product Error:", error);
+
             alert("Products could not load. Please check Firebase settings.");
+
         }
+
     );
 
 }
@@ -116,32 +122,6 @@ function updateCustomerHeader(user) {
 
 
 // =====================================
-// GO TO CART
-// =====================================
-
-function goToCart() {
-
-    const cartSection = document.getElementById("cart");
-
-    const details = document.getElementById("product-details");
-    const main = document.getElementById("main-content");
-
-    if (details) details.style.display = "none";
-    if (main) main.style.display = "block";
-
-    if (cartSection) {
-
-        cartSection.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
-    }
-
-}
-
-
-// =====================================
 // SHOW ADD TO CART SUCCESS
 // =====================================
 
@@ -149,10 +129,9 @@ function showAddedButton(button) {
 
     if (!button) return;
 
-    button.textContent = "Added to Cart ✓";
-    button.disabled = true;
-
     const card = button.closest(".product-card");
+
+    button.textContent = "Added to Cart ✓";
 
     if (card) {
 
@@ -161,24 +140,14 @@ function showAddedButton(button) {
         if (!message) {
 
             message = document.createElement("div");
+
             message.className = "cart-success-message";
 
             const successText = document.createElement("p");
+
             successText.textContent = "✓ Product added successfully!";
 
-            const viewButton = document.createElement("button");
-
-            viewButton.type = "button";
-            viewButton.className = "view-cart-button";
-            viewButton.textContent = "View Cart 🛒";
-
-            viewButton.addEventListener("click", function(event) {
-                event.stopPropagation();
-                goToCart();
-            });
-
             message.appendChild(successText);
-            message.appendChild(viewButton);
 
             card.appendChild(message);
 
@@ -186,14 +155,23 @@ function showAddedButton(button) {
 
         message.style.display = "block";
 
+        clearTimeout(message.hideTimer);
+
+        message.hideTimer = setTimeout(function() {
+
+            message.style.display = "none";
+
+        }, 2000);
+
     }
 
-    setTimeout(function() {
+    clearTimeout(button.resetTimer);
+
+    button.resetTimer = setTimeout(function() {
 
         button.textContent = "Add to Cart";
-        button.disabled = false;
 
-    }, 1800);
+    }, 2000);
 
 }
 
@@ -215,12 +193,16 @@ function displayProducts() {
         const card = document.createElement("div");
 
         card.className = "product-card";
+
         card.dataset.category = product.category || "garden";
 
         card.innerHTML = `
             <img src="${product.image}" alt="">
+
             <h3></h3>
+
             <p>Rs. ${Number(product.price).toLocaleString()}</p>
+
             <p class="stock-status"></p>
 
             <button type="button" class="add-cart-button">
@@ -240,6 +222,7 @@ function displayProducts() {
         if (Number(product.stock) <= 0) {
 
             button.disabled = true;
+
             button.textContent = "Out of Stock";
 
         }
@@ -255,7 +238,9 @@ function displayProducts() {
             );
 
             if (added) {
+
                 showAddedButton(button);
+
             }
 
         });
@@ -293,6 +278,7 @@ function addToCart(name, price, image) {
     if (stock <= 0) {
 
         alert(name + " is Out of Stock!");
+
         return false;
 
     }
@@ -300,6 +286,7 @@ function addToCart(name, price, image) {
     if (item && item.quantity >= stock) {
 
         alert("Only " + stock + " items available!");
+
         return false;
 
     }
@@ -311,10 +298,12 @@ function addToCart(name, price, image) {
     } else {
 
         cart.push({
+
             name: name,
             price: Number(price),
             image: image,
             quantity: 1
+
         });
 
     }
@@ -335,6 +324,7 @@ function updateCart() {
     localStorage.setItem("littleOrbsCart", JSON.stringify(cart));
 
     const cartItems = document.getElementById("cart-items");
+
     const totalElement = document.getElementById("cart-total");
 
     if (!cartItems || !totalElement) return;
@@ -361,6 +351,7 @@ function updateCart() {
             <img src="${item.image}" alt="">
 
             <div class="cart-info">
+
                 <h3></h3>
 
                 <p>Rs. ${Number(item.price).toLocaleString()}</p>
@@ -374,6 +365,7 @@ function updateCart() {
                     <button onclick="changeQuantity(${index}, 1)">+</button>
 
                 </div>
+
             </div>
 
             <div class="cart-actions">
@@ -413,6 +405,7 @@ function changeQuantity(index, amount) {
     if (amount > 0 && item.quantity >= stock) {
 
         alert("Only " + stock + " items available!");
+
         return;
 
     }
@@ -486,12 +479,6 @@ function showProduct(name, price, image, description) {
     detailButton.innerText =
         stock > 0 ? "Add to Cart 🛒" : "Out of Stock";
 
-    let viewButton = document.getElementById("detail-view-cart");
-
-    if (viewButton) {
-        viewButton.remove();
-    }
-
     detailButton.onclick = function() {
 
         const added = addToCart(name, price, image);
@@ -500,22 +487,11 @@ function showProduct(name, price, image, description) {
 
             detailButton.textContent = "Added to Cart ✓";
 
-            viewButton = document.createElement("button");
-
-            viewButton.id = "detail-view-cart";
-            viewButton.type = "button";
-            viewButton.className = "view-cart-button";
-            viewButton.textContent = "View Cart 🛒";
-
-            viewButton.addEventListener("click", goToCart);
-
-            detailButton.insertAdjacentElement("afterend", viewButton);
-
             setTimeout(function() {
 
                 detailButton.textContent = "Add to Cart 🛒";
 
-            }, 1800);
+            }, 2000);
 
         }
 
@@ -596,6 +572,7 @@ if (orderForm) {
         if (!customerName || !customerPhone || !customerAddress) {
 
             alert("Please enter all customer details!");
+
             return;
 
         }
@@ -603,6 +580,7 @@ if (orderForm) {
         if (cart.length === 0) {
 
             alert("Your cart is empty!");
+
             return;
 
         }
@@ -640,6 +618,7 @@ if (orderForm) {
         if (submitButton) {
 
             submitButton.disabled = true;
+
             submitButton.textContent = "Submitting Order...";
 
         }
@@ -647,6 +626,7 @@ if (orderForm) {
         if (checkoutMessage) {
 
             checkoutMessage.style.color = "#315c3b";
+
             checkoutMessage.textContent = "Submitting your order...";
 
         }
@@ -703,6 +683,7 @@ if (orderForm) {
             if (submitButton) {
 
                 submitButton.disabled = false;
+
                 submitButton.textContent = "Place Order";
 
             }
