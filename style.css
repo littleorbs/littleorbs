@@ -249,25 +249,12 @@ nav a:hover,
     transform: translateY(-3px);
 }
 
-/* HERO DECORATION - LARGE RIGHT SHAPE */
+/* =====================================
+   HERO DECORATION - REMOVED
+===================================== */
 
 .hero-decoration {
-    display: block;
-    position: absolute;
-    z-index: 1;
-
-    top: 60px;
-    right: 0;
-
-    width: 48%;
-    max-width: none;
-    height: 100%;
-
-    margin-top: 0;
-
-    background: var(--hero-decoration);
-
-    border-radius: 0 0 0 65%;
+    display: none !important;
 }
 
 .hero-image-box {
@@ -1725,12 +1712,7 @@ textarea::placeholder {
     }
 
     .hero-decoration {
-        position: relative;
-        top: auto;
-        right: auto;
-        width: 85%;
-        height: 220px;
-        margin-top: 0;
+        display: none !important;
     }
 
     .about-section {
