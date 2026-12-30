@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LittleOrbs | My Account</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            LittleOrbs<span>.</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#shop">Collection</a>
+        </nav>
+    </header>
+
+    <section class="shop">
+
+        <h1>My Account 🌿</h1>
+
+        <div class="admin-form">
+
+            <h2>Account Details</h2>
+
+            <p>
+                <strong>Name:</strong>
+                <span id="account-name">Loading...</span>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <span id="account-email">Loading...</span>
+            </p>
+
+            <button
+                type="button"
+                onclick="customerLogout()"
+            >
+                Logout
+            </button>
+
+        </div>
+
+        <h2>My Orders 📦</h2>
+
+        <p>Check your orders and their current status.</p>
+
+        <div id="customer-orders">
+
+            <p>Loading your orders...</p>
+
+        </div>
+
+        <p>
+            <a href="index.html#shop">Continue Shopping</a>
+        </p>
+
+    </section>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+    <script src="firebase.js"></script>
+
+    <script src="account.js"></script>
+
+</body>
+
+</html>
