@@ -85,45 +85,38 @@
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
     <!-- FIREBASE CONNECTION -->
-    <script src="./firebase.js?v=17"></script>
+    <script
+        src="https://littleorbs.github.io/littleorbs/firebase.js?v=999"
+        onload="alert('FIREBASE FILE LOADED!')"
+        onerror="alert('FIREBASE FILE FAILED TO LOAD!')">
+    </script>
 
     <!-- FIREBASE TEST -->
     <script>
 
-        const firebaseStatus = typeof firebase;
-
-        const authSdkStatus = typeof firebase.auth;
-
-        const windowAuthStatus = typeof window.auth;
-
-        const firestoreStatus = typeof window.db;
-
-        const initializationError =
-            window.firebaseInitError || "No initialization error reported";
-
         alert(
-            "LITTLEORBS FIREBASE TEST\n\n" +
+            "FIREBASE TEST\n\n" +
 
             "FIREBASE SDK: " +
-            firebaseStatus + "\n\n" +
+            typeof firebase + "\n\n" +
 
             "FIREBASE AUTH SDK: " +
-            authSdkStatus + "\n\n" +
+            typeof firebase.auth + "\n\n" +
 
             "WINDOW AUTH: " +
-            windowAuthStatus + "\n\n" +
+            typeof window.auth + "\n\n" +
 
             "FIRESTORE: " +
-            firestoreStatus + "\n\n" +
+            typeof window.db + "\n\n" +
 
             "INITIALIZATION ERROR: " +
-            initializationError
+            (window.firebaseInitError || "No initialization error reported")
         );
 
     </script>
 
     <!-- CUSTOMER LOGIN -->
-    <script src="./customer-login.js?v=17"></script>
+    <script src="./customer-login.js?v=999"></script>
 
 </body>
 
