@@ -5,10 +5,18 @@
 // CUSTOMER AUTHENTICATION
 // =====================================
 
+
+// =====================================
 // CART
+// =====================================
+
 let cart = JSON.parse(localStorage.getItem("littleOrbsCart")) || [];
 
+
+// =====================================
 // PRODUCTS
+// =====================================
+
 let products = [];
 
 const defaultImages = {
@@ -17,6 +25,7 @@ const defaultImages = {
     "Forest Orb": "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=500"
 };
 
+
 // =====================================
 // SAVE PRODUCTS
 // =====================================
@@ -24,6 +33,7 @@ const defaultImages = {
 function saveProducts() {
     localStorage.setItem("littleOrbsProducts", JSON.stringify(products));
 }
+
 
 // =====================================
 // GET STOCK
@@ -34,16 +44,20 @@ function getStock(name) {
     return product ? Number(product.stock) || 0 : 0;
 }
 
+
 // =====================================
 // LOAD PRODUCTS FROM FIREBASE
 // =====================================
 
 function loadProductsFromFirebase() {
+
     db.collection("products").onSnapshot(
         function(snapshot) {
+
             products = [];
 
             snapshot.forEach(function(doc) {
+
                 const product = doc.data();
 
                 products.push({
@@ -55,6 +69,7 @@ function loadProductsFromFirebase() {
                     category: product.category || "garden",
                     description: product.description || ""
                 });
+
             });
 
             saveProducts();
@@ -62,67 +77,89 @@ function loadProductsFromFirebase() {
             updateCart();
 
             console.log("Products loaded from Firebase!");
+
         },
         function(error) {
             console.error("Firebase Product Error:", error);
             alert("Products could not load. Please check Firebase settings.");
         }
     );
+
 }
+
 
 // =====================================
 // CUSTOMER AUTH HEADER
 // =====================================
 
 function updateCustomerHeader(user) {
+
     const loginLink = document.getElementById("account-login-link");
     const registerLink = document.getElementById("account-register-link");
     const accountLink = document.getElementById("my-account-link");
 
     if (user) {
+
         if (loginLink) loginLink.style.display = "none";
         if (registerLink) registerLink.style.display = "none";
         if (accountLink) accountLink.style.display = "inline-block";
+
     } else {
+
         if (loginLink) loginLink.style.display = "inline-block";
         if (registerLink) registerLink.style.display = "inline-block";
         if (accountLink) accountLink.style.display = "none";
+
     }
+
 }
+
 
 // =====================================
 // GO TO CART
 // =====================================
 
 function goToCart() {
+
     const cartSection = document.getElementById("cart");
 
+    const details = document.getElementById("product-details");
+    const main = document.getElementById("main-content");
+
+    if (details) details.style.display = "none";
+    if (main) main.style.display = "block";
+
     if (cartSection) {
-        document.getElementById("product-details").style.display = "none";
-        document.getElementById("main-content").style.display = "block";
 
         cartSection.scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
+
     }
+
 }
+
 
 // =====================================
 // SHOW ADD TO CART SUCCESS
 // =====================================
 
 function showAddedButton(button) {
+
     if (!button) return;
+
+    button.textContent = "Added to Cart ✓";
+    button.disabled = true;
 
     const card = button.closest(".product-card");
 
-    button.textContent = "Added to Cart ✓";
-
     if (card) {
+
         let message = card.querySelector(".cart-success-message");
 
         if (!message) {
+
             message = document.createElement("div");
             message.className = "cart-success-message";
 
@@ -130,6 +167,7 @@ function showAddedButton(button) {
             successText.textContent = "✓ Product added successfully!";
 
             const viewButton = document.createElement("button");
+
             viewButton.type = "button";
             viewButton.className = "view-cart-button";
             viewButton.textContent = "View Cart 🛒";
@@ -143,28 +181,39 @@ function showAddedButton(button) {
             message.appendChild(viewButton);
 
             card.appendChild(message);
+
         }
 
         message.style.display = "block";
+
     }
 
     setTimeout(function() {
+
         button.textContent = "Add to Cart";
+        button.disabled = false;
+
     }, 1800);
+
 }
+
 
 // =====================================
 // DISPLAY PRODUCTS
 // =====================================
 
 function displayProducts() {
+
     const container = document.getElementById("products-container");
+
     if (!container) return;
 
     container.innerHTML = "";
 
     products.forEach(product => {
+
         const card = document.createElement("div");
+
         card.className = "product-card";
         card.dataset.category = product.category || "garden";
 
@@ -173,6 +222,7 @@ function displayProducts() {
             <h3></h3>
             <p>Rs. ${Number(product.price).toLocaleString()}</p>
             <p class="stock-status"></p>
+
             <button type="button" class="add-cart-button">
                 Add to Cart
             </button>
@@ -188,11 +238,14 @@ function displayProducts() {
         const button = card.querySelector(".add-cart-button");
 
         if (Number(product.stock) <= 0) {
+
             button.disabled = true;
             button.textContent = "Out of Stock";
+
         }
 
         button.addEventListener("click", function(event) {
+
             event.stopPropagation();
 
             const added = addToCart(
@@ -204,61 +257,81 @@ function displayProducts() {
             if (added) {
                 showAddedButton(button);
             }
+
         });
 
         card.addEventListener("click", function() {
+
             showProduct(
                 product.name,
                 product.price,
                 product.image,
                 product.description || ""
             );
+
         });
 
         container.appendChild(card);
+
     });
 
     filterProducts();
+
 }
+
 
 // =====================================
 // ADD TO CART
 // =====================================
 
 function addToCart(name, price, image) {
+
     const stock = getStock(name);
+
     const item = cart.find(p => p.name === name);
 
     if (stock <= 0) {
+
         alert(name + " is Out of Stock!");
         return false;
+
     }
 
     if (item && item.quantity >= stock) {
+
         alert("Only " + stock + " items available!");
         return false;
+
     }
 
     if (item) {
+
         item.quantity++;
+
     } else {
+
         cart.push({
             name: name,
             price: Number(price),
             image: image,
             quantity: 1
         });
+
     }
 
     updateCart();
+
     return true;
+
 }
+
 
 // =====================================
 // UPDATE CART
 // =====================================
 
 function updateCart() {
+
     localStorage.setItem("littleOrbsCart", JSON.stringify(cart));
 
     const cartItems = document.getElementById("cart-items");
@@ -267,96 +340,132 @@ function updateCart() {
     if (!cartItems || !totalElement) return;
 
     let total = 0;
+
     cartItems.innerHTML = "";
 
     if (cart.length === 0) {
+
         cartItems.innerHTML = "<p>Your cart is empty.</p>";
+
     }
 
     cart.forEach((item, index) => {
+
         total += item.price * item.quantity;
 
         const itemElement = document.createElement("div");
+
         itemElement.className = "cart-item";
 
         itemElement.innerHTML = `
             <img src="${item.image}" alt="">
+
             <div class="cart-info">
                 <h3></h3>
+
                 <p>Rs. ${Number(item.price).toLocaleString()}</p>
 
                 <div class="quantity-controls">
+
                     <button onclick="changeQuantity(${index}, -1)">−</button>
+
                     <span>${item.quantity}</span>
+
                     <button onclick="changeQuantity(${index}, 1)">+</button>
+
                 </div>
             </div>
 
             <div class="cart-actions">
+
                 <strong>Rs. ${(item.price * item.quantity).toLocaleString()}</strong>
 
                 <button class="remove-button" onclick="removeItem(${index})">
                     Remove
                 </button>
+
             </div>
         `;
 
         itemElement.querySelector("h3").textContent = item.name;
+
         cartItems.appendChild(itemElement);
+
     });
 
     totalElement.innerText = "Rs. " + total.toLocaleString();
+
 }
+
 
 // =====================================
 // CHANGE QUANTITY
 // =====================================
 
 function changeQuantity(index, amount) {
+
     const item = cart[index];
+
     if (!item) return;
 
     const stock = getStock(item.name);
 
     if (amount > 0 && item.quantity >= stock) {
+
         alert("Only " + stock + " items available!");
         return;
+
     }
 
     item.quantity += amount;
 
     if (item.quantity <= 0) {
+
         cart.splice(index, 1);
+
     }
 
     updateCart();
+
 }
+
 
 // =====================================
 // REMOVE ITEM
 // =====================================
 
 function removeItem(index) {
+
     cart.splice(index, 1);
+
     updateCart();
+
 }
+
 
 // =====================================
 // CLEAR CART
 // =====================================
 
 function clearCart() {
+
     cart = [];
+
     localStorage.removeItem("littleOrbsCart");
+
     updateCart();
+
 }
+
 
 // =====================================
 // SHOW PRODUCT DETAILS
 // =====================================
 
 function showProduct(name, price, image, description) {
+
     document.getElementById("main-content").style.display = "none";
+
     document.getElementById("product-details").style.display = "block";
 
     document.getElementById("detail-name").innerText = name;
@@ -365,58 +474,77 @@ function showProduct(name, price, image, description) {
         "Rs. " + Number(price).toLocaleString();
 
     document.getElementById("detail-image").src = image;
+
     document.getElementById("detail-description").innerText = description;
 
     const stock = getStock(name);
+
     const detailButton = document.getElementById("detail-add-button");
 
     detailButton.disabled = stock <= 0;
+
     detailButton.innerText =
         stock > 0 ? "Add to Cart 🛒" : "Out of Stock";
 
+    let viewButton = document.getElementById("detail-view-cart");
+
+    if (viewButton) {
+        viewButton.remove();
+    }
+
     detailButton.onclick = function() {
+
         const added = addToCart(name, price, image);
 
         if (added) {
+
             detailButton.textContent = "Added to Cart ✓";
 
-            let viewButton = document.getElementById("detail-view-cart");
+            viewButton = document.createElement("button");
 
-            if (!viewButton) {
-                viewButton = document.createElement("button");
-                viewButton.id = "detail-view-cart";
-                viewButton.type = "button";
-                viewButton.className = "view-cart-button";
-                viewButton.textContent = "View Cart 🛒";
+            viewButton.id = "detail-view-cart";
+            viewButton.type = "button";
+            viewButton.className = "view-cart-button";
+            viewButton.textContent = "View Cart 🛒";
 
-                viewButton.addEventListener("click", goToCart);
+            viewButton.addEventListener("click", goToCart);
 
-                detailButton.insertAdjacentElement("afterend", viewButton);
-            }
-
-            viewButton.style.display = "inline-block";
+            detailButton.insertAdjacentElement("afterend", viewButton);
 
             setTimeout(function() {
+
                 detailButton.textContent = "Add to Cart 🛒";
+
             }, 1800);
+
         }
+
     };
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
 }
+
 
 // =====================================
 // CLOSE PRODUCT
 // =====================================
 
 function closeProduct() {
+
     document.getElementById("product-details").style.display = "none";
+
     document.getElementById("main-content").style.display = "block";
 
     document.getElementById("shop").scrollIntoView({
         behavior: "smooth"
     });
+
 }
+
 
 // =====================================
 // CUSTOMER ORDER SYSTEM
@@ -426,24 +554,34 @@ function closeProduct() {
 const orderForm = document.getElementById("order-form");
 
 if (orderForm) {
+
     orderForm.addEventListener("submit", async function(event) {
+
         event.preventDefault();
 
         const submitButton = orderForm.querySelector('[type="submit"]');
+
         const checkoutMessage = document.getElementById("checkout-message");
 
         const user = auth.currentUser;
 
         if (!user) {
+
             if (checkoutMessage) {
+
                 checkoutMessage.style.color = "#b45309";
+
                 checkoutMessage.textContent =
                     "Please login to your account before placing an order.";
+
             }
 
             alert("Please login to your account first.");
+
             window.location.href = "login.html";
+
             return;
+
         }
 
         const customerName =
@@ -456,31 +594,42 @@ if (orderForm) {
             document.getElementById("customer-address").value.trim();
 
         if (!customerName || !customerPhone || !customerAddress) {
+
             alert("Please enter all customer details!");
             return;
+
         }
 
         if (cart.length === 0) {
+
             alert("Your cart is empty!");
             return;
+
         }
 
         for (const item of cart) {
+
             const product = products.find(p => p.name === item.name);
 
             if (!product || item.quantity > Number(product.stock)) {
+
                 alert(
                     item.name +
                     " does not have enough stock. Please update your cart."
                 );
+
                 return;
+
             }
+
         }
 
         const orderItems = cart.map(item => ({
+
             name: item.name,
             price: Number(item.price),
             quantity: Number(item.quantity)
+
         }));
 
         const total = orderItems.reduce(
@@ -489,17 +638,23 @@ if (orderForm) {
         );
 
         if (submitButton) {
+
             submitButton.disabled = true;
             submitButton.textContent = "Submitting Order...";
+
         }
 
         if (checkoutMessage) {
+
             checkoutMessage.style.color = "#315c3b";
             checkoutMessage.textContent = "Submitting your order...";
+
         }
 
         try {
+
             const order = {
+
                 userId: user.uid,
                 customerName: customerName,
                 customerPhone: customerPhone,
@@ -508,11 +663,13 @@ if (orderForm) {
                 total: total,
                 status: "Pending",
                 createdAt: firebase.firestore.FieldValue.serverTimestamp()
+
             };
 
             const orderRef = await db.collection("orders").add(order);
 
             clearCart();
+
             orderForm.reset();
 
             alert(
@@ -524,12 +681,16 @@ if (orderForm) {
             window.location.href = "account.html";
 
         } catch (error) {
+
             console.error("Order Save Error:", error);
 
             if (checkoutMessage) {
+
                 checkoutMessage.style.color = "red";
+
                 checkoutMessage.textContent =
                     "Order could not be saved. Please try again.";
+
             }
 
             alert(
@@ -538,51 +699,70 @@ if (orderForm) {
             );
 
         } finally {
+
             if (submitButton) {
+
                 submitButton.disabled = false;
                 submitButton.textContent = "Place Order";
+
             }
+
         }
+
     });
+
 }
+
 
 // =====================================
 // SEARCH PRODUCTS
 // =====================================
 
 function filterProducts() {
+
     const searchInput = document.getElementById("product-search");
+
     const container = document.getElementById("products-container");
 
     if (!searchInput || !container) return;
 
     const search = searchInput.value.toLowerCase();
+
     const cards = container.querySelectorAll(".product-card");
 
     let found = 0;
 
     cards.forEach(card => {
+
         const name = card.querySelector("h3").innerText.toLowerCase();
+
         const matches = name.includes(search);
 
         card.style.display = matches ? "block" : "none";
 
         if (matches) found++;
+
     });
 
     const noProducts = document.getElementById("no-products");
 
     if (noProducts) {
+
         noProducts.style.display = found === 0 ? "block" : "none";
+
     }
+
 }
+
 
 // =====================================
 // CATEGORY FILTER
 // =====================================
 
 function filterCategory(category) {
+
     const cards = document.querySelectorAll(".product-card");
+
     const searchInput = document.getElementById("product-search");
 
     if (searchInput) searchInput.value = "";
@@ -590,6 +770,7 @@ function filterCategory(category) {
     let found = 0;
 
     cards.forEach(card => {
+
         const productCategory = card.dataset.category;
 
         const matches =
@@ -598,28 +779,38 @@ function filterCategory(category) {
         card.style.display = matches ? "block" : "none";
 
         if (matches) found++;
+
     });
 
     const noProducts = document.getElementById("no-products");
 
     if (noProducts) {
+
         noProducts.style.display = found === 0 ? "block" : "none";
+
     }
+
 }
+
 
 // =====================================
 // WEBSITE START
 // =====================================
 
 auth.onAuthStateChanged(function(user) {
+
     updateCustomerHeader(user);
 
     const nameInput = document.getElementById("customer-name");
 
     if (user && nameInput && user.displayName && !nameInput.value) {
+
         nameInput.value = user.displayName;
+
     }
+
 });
 
 updateCart();
+
 loadProductsFromFirebase();
