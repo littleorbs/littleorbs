@@ -1,8 +1,9 @@
-
+```javascript
 // =====================================
 // LITTLEORBS FIREBASE CONNECTION
 // =====================================
 
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
     apiKey: "AIzaSyD-F3RqtknBkneFW9SOXG1zfFwBJxBWniY",
     authDomain: "littleorbs-bf13d.firebaseapp.com",
@@ -13,37 +14,42 @@ const firebaseConfig = {
     measurementId: "G-LYKHE90MY3"
 };
 
-// =====================================
-// INITIALIZE FIREBASE
-// =====================================
+// CHECK FIREBASE SDK
+if (typeof firebase === "undefined") {
+    console.error("Firebase SDK not loaded!");
+    throw new Error("Firebase SDK is missing.");
+}
 
+// INITIALIZE FIREBASE
 if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
 }
 
-// =====================================
-// FIRESTORE CONNECTION
-// =====================================
+// FIRESTORE
+window.db = firebase.firestore();
 
-const db = firebase.firestore();
-window.db = db;
-
-// =====================================
-// AUTHENTICATION CONNECTION
-// =====================================
-
-const auth = firebase.auth();
-window.auth = auth;
-
-// =====================================
-// CONNECTION STATUS
-// =====================================
+// AUTHENTICATION
+window.auth = firebase.auth();
 
 console.log("LittleOrbs Firebase Connected!");
-console.log("LittleOrbs Authentication Connected!");
-console.log("Firebase object:", typeof firebase);
 console.log("Firebase Auth:", typeof window.auth);
-alert("FIREBASE.JS LOADED!");
+```
 
-console.log("Firebase object:", typeof firebase);
-console.log("Firebase Auth:", typeof window.auth);
+**ඊළඟට කරන්න:**
+
+1. `firebase.js` Save කරලා Commit කරන්න.
+2. `login.html` එකේ මේ line එක:
+
+```html
+<script src="./firebase.js?v=12"></script>
+```
+
+මේ විදිහට වෙනස් කරන්න:
+
+```html
+<script src="./firebase.js?v=13"></script>
+```
+
+3. Login page එකේ `Ctrl + F5` කරන්න.
+
+ඊට පස්සේ `AUTH STATUS: ?` කියලා එන ප්‍රතිඵලය මට එවන්න.
