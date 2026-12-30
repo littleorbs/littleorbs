@@ -8,12 +8,25 @@
 
     <title>LittleOrbs | Discover Your Little World</title>
 
+    <!-- LOAD SAVED THEME BEFORE PAGE STYLES -->
+    <script>
+        (function () {
+            const theme =
+                localStorage.getItem("littleOrbs-theme") || "light";
+
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 
+    <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
@@ -63,7 +76,9 @@
             <div class="detail-info">
 
                 <h1 id="detail-name"></h1>
+
                 <h2 id="detail-price"></h2>
+
                 <p id="detail-description"></p>
 
                 <button id="detail-add-button" class="order-button">
@@ -137,10 +152,21 @@
 
                 <div class="category-buttons">
 
-                    <button onclick="filterCategory('all')">All</button>
-                    <button onclick="filterCategory('garden')">Gardens</button>
-                    <button onclick="filterCategory('green')">Green</button>
-                    <button onclick="filterCategory('forest')">Forest</button>
+                    <button onclick="filterCategory('all')">
+                        All
+                    </button>
+
+                    <button onclick="filterCategory('garden')">
+                        Gardens
+                    </button>
+
+                    <button onclick="filterCategory('green')">
+                        Green
+                    </button>
+
+                    <button onclick="filterCategory('forest')">
+                        Forest
+                    </button>
 
                 </div>
 
@@ -321,7 +347,7 @@
 
 
         <!-- CONTACT -->
-        <section id="contact" class="contact-section">
+        <section class="contact-section" id="contact">
 
             <span>LET'S CONNECT</span>
 
@@ -365,9 +391,18 @@
 
     <!-- MAIN JAVASCRIPT -->
     <script src="script.js"></script>
-<button id="floating-cart-button" onclick="goToCart()">
-    View Cart 🛒 (<span id="floating-cart-count">0</span>)
-</button>
+
+
+    <!-- FLOATING CART BUTTON -->
+    <button
+        id="floating-cart-button"
+        onclick="goToCart()"
+    >
+        View Cart 🛒 (
+        <span id="floating-cart-count">0</span>
+        )
+    </button>
+
 </body>
 
 </html>
