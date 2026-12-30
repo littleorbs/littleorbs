@@ -4,7 +4,7 @@
 // =====================================
 
 const firebaseConfig = {
-    apiKey: "AIzaSyD-FR3qtknBkneFW9SOXG1zfFwBJxBWniY",
+    apiKey: "AIzaSyD-F3RqtknBkneFW9SOXG1zfFwBJxBWniY",
     authDomain: "littleorbs-bf13d.firebaseapp.com",
     projectId: "littleorbs-bf13d",
     storageBucket: "littleorbs-bf13d.firebasestorage.app",
@@ -13,16 +13,20 @@ const firebaseConfig = {
     measurementId: "G-LYKHE90MY3"
 };
 
-// Initialize Firebase
+// INITIALIZE FIREBASE
 if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
 }
 
-// Connect Firestore
-const db = firebase.firestore();
+// FIRESTORE CONNECTION
+window.db = firebase.firestore();
 
-// Connect Authentication
-const auth = firebase.auth();
+// AUTHENTICATION CONNECTION
+window.auth = firebase.auth();
+
+// GLOBAL REFERENCES
+const db = window.db;
+const auth = window.auth;
 
 console.log("LittleOrbs Firebase Connected!");
 console.log("LittleOrbs Authentication Connected!");
