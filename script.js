@@ -3,6 +3,7 @@
 // LITTLEORBS WEBSITE
 // FIREBASE PRODUCTS + CUSTOMER ORDERS
 // CUSTOMER AUTHENTICATION
+// FLOATING CART BUTTON
 // =====================================
 
 
@@ -323,6 +324,28 @@ function updateCart() {
 
     localStorage.setItem("littleOrbsCart", JSON.stringify(cart));
 
+    // FLOATING CART BUTTON
+
+    const floatingButton = document.getElementById("floating-cart-button");
+
+    const floatingCount = document.getElementById("floating-cart-count");
+
+    if (floatingButton && floatingCount) {
+
+        const itemCount = cart.reduce(
+            (total, item) => total + item.quantity,
+            0
+        );
+
+        floatingCount.textContent = itemCount;
+
+        floatingButton.style.display =
+            itemCount > 0 ? "block" : "none";
+
+    }
+
+    // CART DISPLAY
+
     const cartItems = document.getElementById("cart-items");
 
     const totalElement = document.getElementById("cart-total");
@@ -386,6 +409,45 @@ function updateCart() {
     });
 
     totalElement.innerText = "Rs. " + total.toLocaleString();
+
+}
+
+
+// =====================================
+// FLOATING VIEW CART BUTTON ACTION
+// =====================================
+
+function goToCart() {
+
+    const details = document.getElementById("product-details");
+
+    const main = document.getElementById("main-content");
+
+    const cartSection = document.getElementById("cart");
+
+    if (details) {
+
+        details.style.display = "none";
+
+    }
+
+    if (main) {
+
+        main.style.display = "block";
+
+    }
+
+    if (cartSection) {
+
+        cartSection.scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "start"
+
+        });
+
+    }
 
 }
 
@@ -457,9 +519,13 @@ function clearCart() {
 
 function showProduct(name, price, image, description) {
 
-    document.getElementById("main-content").style.display = "none";
+    const main = document.getElementById("main-content");
 
-    document.getElementById("product-details").style.display = "block";
+    const details = document.getElementById("product-details");
+
+    if (main) main.style.display = "none";
+
+    if (details) details.style.display = "block";
 
     document.getElementById("detail-name").innerText = name;
 
@@ -498,8 +564,11 @@ function showProduct(name, price, image, description) {
     };
 
     window.scrollTo({
+
         top: 0,
+
         behavior: "smooth"
+
     });
 
 }
@@ -511,13 +580,25 @@ function showProduct(name, price, image, description) {
 
 function closeProduct() {
 
-    document.getElementById("product-details").style.display = "none";
+    const details = document.getElementById("product-details");
 
-    document.getElementById("main-content").style.display = "block";
+    const main = document.getElementById("main-content");
 
-    document.getElementById("shop").scrollIntoView({
-        behavior: "smooth"
-    });
+    if (details) details.style.display = "none";
+
+    if (main) main.style.display = "block";
+
+    const shop = document.getElementById("shop");
+
+    if (shop) {
+
+        shop.scrollIntoView({
+
+            behavior: "smooth"
+
+        });
+
+    }
 
 }
 
@@ -611,8 +692,11 @@ if (orderForm) {
         }));
 
         const total = orderItems.reduce(
+
             (sum, item) => sum + item.price * item.quantity,
+
             0
+
         );
 
         if (submitButton) {
