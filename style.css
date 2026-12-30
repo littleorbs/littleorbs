@@ -181,7 +181,6 @@ nav a:hover,
     text-align: left;
 }
 
-/* LEFT CIRCLE - CHANGED ONLY SIZE */
 .hero::before {
     content: "";
     position: absolute;
@@ -257,7 +256,6 @@ nav a:hover,
    HERO RIGHT ROUND DECORATION
 ===================================== */
 
-/* RIGHT CIRCLE - CHANGED ONLY SIZE/POSITION */
 .hero-decoration {
     display: block !important;
     position: absolute;
@@ -551,6 +549,7 @@ nav a:hover,
 .detail-info h1 {
     font-size: 35px;
     margin-bottom: 15px;
+    color: var(--text-color);
 }
 
 .detail-info h2 {
@@ -629,6 +628,7 @@ nav a:hover,
 
 .cart-info h3 {
     margin-bottom: 8px;
+    color: var(--text-color);
 }
 
 .cart-info p {
@@ -802,6 +802,7 @@ nav a:hover,
 }
 
 .payment-box h3 {
+    color: var(--text-color);
     margin-bottom: 10px;
 }
 
@@ -835,6 +836,7 @@ nav a:hover,
 }
 
 .customer-details h3 {
+    color: var(--text-color);
     margin-bottom: 20px;
 }
 
@@ -930,7 +932,7 @@ nav a:hover,
 }
 
 /* =====================================
-   FOOTER
+   FOOTER - GLOBAL THEME
 ===================================== */
 
 footer {
@@ -1095,6 +1097,7 @@ footer small {
 }
 
 .stat-card h3 {
+    color: var(--text-color);
     font-size: 16px;
 }
 
@@ -1127,6 +1130,7 @@ footer small {
 }
 
 .admin-order h3 {
+    color: var(--text-color);
     margin-bottom: 10px;
 }
 
@@ -1154,12 +1158,14 @@ footer small {
 }
 
 #login-section h1 {
+    color: var(--text-color);
     font-size: 36px;
     margin-bottom: 12px;
 }
 
 #login-section > p {
     margin-bottom: 20px;
+    color: var(--secondary-text);
 }
 
 #login-section .admin-form {
@@ -1233,6 +1239,7 @@ footer small {
 }
 
 .account-profile h2 {
+    color: var(--text-color);
     font-family: 'Playfair Display', serif;
     font-size: 30px;
     margin-bottom: 15px;
@@ -1312,6 +1319,7 @@ footer small {
 }
 
 .customer-order-header h3 {
+    color: var(--text-color);
     font-size: 13px;
     overflow-wrap: anywhere;
     margin-top: 5px;
@@ -1377,6 +1385,7 @@ footer small {
 .customer-order-products h4 {
     font-size: 13px;
     margin-bottom: 10px;
+    color: var(--text-color);
 }
 
 .customer-order-items {
@@ -1405,6 +1414,7 @@ footer small {
 }
 
 .order-product-info strong {
+    color: var(--text-color);
     font-size: 12px;
     overflow-wrap: anywhere;
 }
@@ -1415,6 +1425,7 @@ footer small {
 }
 
 .order-product-subtotal {
+    color: var(--text-color);
     font-size: 12px;
     white-space: nowrap;
 }
@@ -1435,6 +1446,7 @@ footer small {
 }
 
 .customer-order-footer strong {
+    color: var(--text-color);
     font-size: 17px;
 }
 
@@ -1496,6 +1508,7 @@ footer small {
     font-size: 13px;
     margin-top: 5px;
     overflow-wrap: anywhere;
+    color: var(--text-color);
 }
 
 .admin-order-status {
@@ -1541,6 +1554,7 @@ footer small {
     gap: 3px;
     font-size: 12px;
     overflow-wrap: anywhere;
+    color: var(--text-color);
 }
 
 .admin-order-card-info p strong {
@@ -1555,6 +1569,7 @@ footer small {
 .admin-order-card-products h4 {
     font-size: 13px;
     margin-bottom: 10px;
+    color: var(--text-color);
 }
 
 .admin-order-item {
@@ -1564,6 +1579,7 @@ footer small {
     padding: 7px 0;
     border-bottom: 1px solid var(--border-color);
     font-size: 11px;
+    color: var(--text-color);
 }
 
 .admin-order-item span {
@@ -1583,6 +1599,10 @@ footer small {
     font-size: 13px;
 }
 
+.admin-order-card-total strong {
+    color: var(--text-color);
+}
+
 .admin-order-card-actions {
     display: flex;
     flex-direction: column;
@@ -1592,6 +1612,7 @@ footer small {
 .admin-order-card-actions label {
     font-size: 11px;
     font-weight: bold;
+    color: var(--text-color);
 }
 
 .admin-order-card-actions select {
