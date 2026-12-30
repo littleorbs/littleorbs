@@ -1,3 +1,4 @@
+
 /* =====================================
    LITTLEORBS WEBSITE
    GLOBAL LIGHT / DARK THEME
@@ -163,12 +164,13 @@ nav a:hover,
 }
 
 /* =====================================
-   HERO
+   HERO - FIRST SCREENSHOT DESIGN
 ===================================== */
 
 .hero {
     position: relative;
     overflow: hidden;
+    isolation: isolate;
     width: 100%;
     min-height: 500px;
     padding: 70px 10%;
@@ -180,9 +182,12 @@ nav a:hover,
     text-align: left;
 }
 
+/* LEFT GREEN SHAPE ONLY */
+
 .hero::before {
     content: "";
     position: absolute;
+    z-index: -1;
     top: 0;
     left: 0;
     width: 48%;
@@ -190,6 +195,26 @@ nav a:hover,
     background: var(--hero-decoration);
     border-radius: 0 0 65% 0;
 }
+
+/* REMOVE RIGHT SIDE SHAPES */
+
+.hero::after {
+    display: none !important;
+    content: none !important;
+}
+
+.hero-decoration {
+    display: none !important;
+    visibility: hidden !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+
+.hero-image-box {
+    display: none !important;
+}
+
+/* HERO CONTENT */
 
 .hero-content {
     display: block;
@@ -250,24 +275,8 @@ nav a:hover,
 }
 
 /* =====================================
-   HERO DECORATION - REMOVED
+   HERO SMALL CARD
 ===================================== */
-
-.hero-decoration {
-    display: none !important;
-}
-
-.hero-image-box {
-    height: 440px;
-    border-radius: 180px 180px 15px 15px;
-    overflow: hidden;
-}
-
-.hero-image-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
 
 .hero-small-card {
     position: absolute;
@@ -1711,7 +1720,14 @@ textarea::placeholder {
         margin-right: auto;
     }
 
-    .hero-decoration {
+    .hero::before {
+        width: 100%;
+        height: 100%;
+    }
+
+    .hero::after,
+    .hero-decoration,
+    .hero-image-box {
         display: none !important;
     }
 
@@ -1868,21 +1884,4 @@ button {
         color 0.25s ease,
         border-color 0.25s ease,
         box-shadow 0.25s ease;
-}
-/* =====================================
-   REMOVE ALL HERO DECORATIONS
-===================================== */
-
-.hero::before {
-    display: none !important;
-    content: none !important;
-}
-
-.hero-decoration {
-    display: none !important;
-    visibility: hidden !important;
-}
-
-.hero {
-    background: var(--page-bg) !important;
 }
