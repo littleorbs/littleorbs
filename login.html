@@ -81,42 +81,49 @@
     <!-- FIREBASE AUTH SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
-    <!-- FIREBASE CONNECTION -->
-    <script
-        src="./firebase.js?v=16"
-        onload="console.log('FIREBASE.JS LOADED SUCCESSFULLY!')"
-        onerror="console.log('FIREBASE.JS FAILED TO LOAD!')">
-    </script>
+    <!-- FIREBASE FIRESTORE SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
-    <!-- ALL FIREBASE TESTS -->
+    <!-- FIREBASE CONNECTION -->
+    <script src="./firebase.js?v=17"></script>
+
+    <!-- FIREBASE TEST -->
     <script>
 
-        const firebaseStatus =
-            typeof firebase;
+        const firebaseStatus = typeof firebase;
 
-        const authSdkStatus =
-            typeof firebase.auth;
+        const authSdkStatus = typeof firebase.auth;
 
-        const windowAuthStatus =
-            typeof window.auth;
+        const windowAuthStatus = typeof window.auth;
+
+        const firestoreStatus = typeof window.db;
+
+        const initializationError =
+            window.firebaseInitError || "No initialization error reported";
 
         alert(
             "LITTLEORBS FIREBASE TEST\n\n" +
 
-            "FIREBASE SDK STATUS: " +
+            "FIREBASE SDK: " +
             firebaseStatus + "\n\n" +
 
-            "FIREBASE AUTH SDK STATUS: " +
+            "FIREBASE AUTH SDK: " +
             authSdkStatus + "\n\n" +
 
-            "WINDOW AUTH STATUS: " +
-            windowAuthStatus
+            "WINDOW AUTH: " +
+            windowAuthStatus + "\n\n" +
+
+            "FIRESTORE: " +
+            firestoreStatus + "\n\n" +
+
+            "INITIALIZATION ERROR: " +
+            initializationError
         );
 
     </script>
 
     <!-- CUSTOMER LOGIN -->
-    <script src="./customer-login.js?v=16"></script>
+    <script src="./customer-login.js?v=17"></script>
 
 </body>
 
