@@ -91,61 +91,65 @@ function updateCustomerHeader(user) {
 }
 
 // =====================================
-// CART NAVIGATION
+// GO TO CART
 // =====================================
 
 function goToCart() {
     const cartSection = document.getElementById("cart");
 
     if (cartSection) {
+        document.getElementById("product-details").style.display = "none";
+        document.getElementById("main-content").style.display = "block";
+
         cartSection.scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
-    } else {
-        alert("Please open the shopping cart section.");
     }
 }
 
 // =====================================
-// SHOW ADDED MESSAGE
+// SHOW ADD TO CART SUCCESS
 // =====================================
 
 function showAddedButton(button) {
     if (!button) return;
 
-    button.textContent = "Added to Cart ✓";
-    button.disabled = true;
-
     const card = button.closest(".product-card");
 
-    let viewButton = card
-        ? card.querySelector(".view-cart-button")
-        : null;
+    button.textContent = "Added to Cart ✓";
 
-    if (!viewButton) {
-        viewButton = document.createElement("button");
-        viewButton.type = "button";
-        viewButton.className = "view-cart-button";
-        viewButton.textContent = "View Cart 🛒";
+    if (card) {
+        let message = card.querySelector(".cart-success-message");
 
-        viewButton.addEventListener("click", function(event) {
-            event.stopPropagation();
-            goToCart();
-        });
+        if (!message) {
+            message = document.createElement("div");
+            message.className = "cart-success-message";
 
-        if (card) {
-            card.appendChild(viewButton);
-        } else {
-            button.insertAdjacentElement("afterend", viewButton);
+            const successText = document.createElement("p");
+            successText.textContent = "✓ Product added successfully!";
+
+            const viewButton = document.createElement("button");
+            viewButton.type = "button";
+            viewButton.className = "view-cart-button";
+            viewButton.textContent = "View Cart 🛒";
+
+            viewButton.addEventListener("click", function(event) {
+                event.stopPropagation();
+                goToCart();
+            });
+
+            message.appendChild(successText);
+            message.appendChild(viewButton);
+
+            card.appendChild(message);
         }
-    }
 
-    viewButton.style.display = "inline-block";
+        message.style.display = "block";
+    }
 
     setTimeout(function() {
         button.textContent = "Add to Cart";
-        button.disabled = false;
     }, 1800);
 }
 
@@ -188,7 +192,7 @@ function displayProducts() {
             button.textContent = "Out of Stock";
         }
 
-        button.addEventListener("click", event => {
+        button.addEventListener("click", function(event) {
             event.stopPropagation();
 
             const added = addToCart(
@@ -202,7 +206,7 @@ function displayProducts() {
             }
         });
 
-        card.addEventListener("click", () => {
+        card.addEventListener("click", function() {
             showProduct(
                 product.name,
                 product.price,
@@ -239,9 +243,9 @@ function addToCart(name, price, image) {
         item.quantity++;
     } else {
         cart.push({
-            name,
-            price,
-            image,
+            name: name,
+            price: Number(price),
+            image: image,
             quantity: 1
         });
     }
@@ -280,14 +284,17 @@ function updateCart() {
             <div class="cart-info">
                 <h3></h3>
                 <p>Rs. ${Number(item.price).toLocaleString()}</p>
+
                 <div class="quantity-controls">
                     <button onclick="changeQuantity(${index}, -1)">−</button>
                     <span>${item.quantity}</span>
                     <button onclick="changeQuantity(${index}, 1)">+</button>
                 </div>
             </div>
+
             <div class="cart-actions">
                 <strong>Rs. ${(item.price * item.quantity).toLocaleString()}</strong>
+
                 <button class="remove-button" onclick="removeItem(${index})">
                     Remove
                 </button>
@@ -379,6 +386,7 @@ function showProduct(name, price, image, description) {
                 viewButton = document.createElement("button");
                 viewButton.id = "detail-view-cart";
                 viewButton.type = "button";
+                viewButton.className = "view-cart-button";
                 viewButton.textContent = "View Cart 🛒";
 
                 viewButton.addEventListener("click", goToCart);
@@ -493,11 +501,11 @@ if (orderForm) {
         try {
             const order = {
                 userId: user.uid,
-                customerName,
-                customerPhone,
-                customerAddress,
+                customerName: customerName,
+                customerPhone: customerPhone,
+                customerAddress: customerAddress,
                 items: orderItems,
-                total,
+                total: total,
                 status: "Pending",
                 createdAt: firebase.firestore.FieldValue.serverTimestamp()
             };
@@ -506,13 +514,6 @@ if (orderForm) {
 
             clearCart();
             orderForm.reset();
-
-            if (checkoutMessage) {
-                checkoutMessage.style.color = "#315c3b";
-                checkoutMessage.textContent =
-                    "Your order was placed successfully! Order ID: " +
-                    orderRef.id;
-            }
 
             alert(
                 "Your order was placed successfully!\n\n" +
