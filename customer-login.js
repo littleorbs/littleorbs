@@ -23,10 +23,7 @@ window.customerLogin = async function () {
 
     try {
 
-        const result = await auth.signInWithEmailAndPassword(
-            email,
-            password
-        );
+        await auth.signInWithEmailAndPassword(email, password);
 
         message.style.color = "#315c3b";
         message.textContent = "Login successful!";
@@ -58,7 +55,8 @@ window.customerLogin = async function () {
         } else {
 
             message.textContent =
-                error.code + " - " + error.message;
+                "ERROR CODE: " + (error.code || "Unknown") +
+                " | MESSAGE: " + (error.message || "No message");
 
         }
 
