@@ -25,6 +25,7 @@ function escapeHTML(value) {
 // =====================================
 
 function formatCustomerOrderDate(timestamp) {
+
     if (!timestamp || typeof timestamp.toDate !== "function") {
         return "Date unavailable";
     }
