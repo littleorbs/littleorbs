@@ -25,7 +25,6 @@
         </nav>
     </header>
 
-
     <!-- ACCOUNT SECTION -->
     <section class="account-section">
 
@@ -50,37 +49,38 @@
 
                 <button
                     type="button"
-                    onclick="customerLogout()"
-                >
+                    onclick="customerLogout()">
                     Logout
                 </button>
 
             </div>
 
-
             <!-- CUSTOMER ORDERS -->
-            <h2>My Orders 📦</h2>
+            <div class="customer-orders-section">
 
-            <p>Check your orders and their current status.</p>
+                <div class="orders-heading">
+                    <h2>My Orders 📦</h2>
+                    <p>Check your orders and their current status.</p>
+                </div>
 
-            <div id="customer-orders">
+                <div id="customer-orders" class="customer-orders-grid">
 
-                <p>Loading your orders...</p>
+                    <p>Loading your orders...</p>
+
+                </div>
 
             </div>
 
-
             <!-- CONTINUE SHOPPING -->
-            <p>
+            <div class="continue-shopping">
                 <a href="index.html#shop">
-                    Continue Shopping
+                    ← Continue Shopping
                 </a>
-            </p>
+            </div>
 
         </div>
 
     </section>
-
 
     <!-- FIREBASE -->
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
