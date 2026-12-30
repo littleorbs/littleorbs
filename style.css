@@ -2007,4 +2007,33 @@ body {
 .view-cart-button:hover {
     background: #203e28;
 }
+/* FLOATING VIEW CART BUTTON */
 
+#floating-cart-button {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+
+    background: #315c3b;
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    padding: 14px 22px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+    display: none;
+}
+
+#floating-cart-button:hover {
+    background: #203e28;
+    transform: translateY(-3px);
+}
