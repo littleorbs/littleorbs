@@ -1,50 +1,80 @@
-select,
-button {
-    transition:
-        background-color 0.25s ease,
-        color 0.25s ease,
-        border-color 0.25s ease;
-}
-/* APPEARANCE SECTION SPACING */
-
-.appearance-settings {
-    margin-bottom: 20px;
-}
-/* ACCOUNT APPEARANCE SETTINGS */
-
-.account-appearance {
-    margin-top: 22px;
-    padding-top: 15px;
-    border-top: 1px solid var(--border-color);
+gap: 10px;
+flex-wrap: wrap;
 }
 
-.appearance-title {
-    color: var(--secondary-text);
-    font-size: 14px;
-    margin-bottom: 10px;
-    font-weight: 600;
+/* =====================================
+   LITTLEORBS - SIMPLE NATURE DESIGN
+===================================== */
+
+.hero,
+#shop {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
 }
 
-.account-appearance .theme-options {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-.account-appearance {
-    margin-top: 22px;
-    padding-top: 15px;
-    border-top: 1px solid var(--border-color);
+/* HERO CIRCLE */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    top: -190px;
+    left: -130px;
+    background: radial-gradient(
+        circle,
+        #a8d96b 0%,
+        #a8d96b 48%,
+        #348b50 49%,
+        #348b50 67%,
+        transparent 68%
+    );
+    opacity: 0.75;
+    pointer-events: none;
+    z-index: 0;
 }
 
-.appearance-title {
-    color: var(--secondary-text);
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 10px;
+/* COLLECTION CIRCLE */
+#shop::before {
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    right: -170px;
+    top: 80px;
+    background: radial-gradient(
+        circle,
+        #a8d96b 0%,
+        #a8d96b 48%,
+        #348b50 49%,
+        #348b50 67%,
+        transparent 68%
+    );
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
 }
 
-.account-appearance .theme-options {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+/* CONTENT ABOVE DECORATIONS */
+.hero > *,
+#shop > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* MOBILE DESIGN */
+@media (max-width: 768px) {
+    .hero::before {
+        width: 300px;
+        height: 300px;
+        top: -110px;
+        left: -130px;
+    }
+
+    #shop::before {
+        width: 280px;
+        height: 280px;
+        right: -150px;
+        top: 150px;
+    }
 }
