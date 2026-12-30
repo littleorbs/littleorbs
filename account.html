@@ -42,39 +42,6 @@
 
             <h1>My Account 🌿</h1>
 
-            <!-- APPEARANCE SETTINGS -->
-            <div class="account-profile appearance-settings">
-
-                <h2>Appearance 🎨</h2>
-
-                <p>Choose your preferred website theme.</p>
-
-                <div class="theme-options">
-
-                    <button
-                        type="button"
-                        class="theme-button"
-                        data-theme-choice="light"
-                        onclick="changeTheme('light')">
-
-                        ☀️ Light Mode
-
-                    </button>
-
-                    <button
-                        type="button"
-                        class="theme-button"
-                        data-theme-choice="dark"
-                        onclick="changeTheme('dark')">
-
-                        🌙 Dark Mode
-
-                    </button>
-
-                </div>
-
-            </div>
-
             <!-- ACCOUNT DETAILS -->
             <div class="account-profile account-details">
 
@@ -95,6 +62,37 @@
                     onclick="customerLogout()">
                     Logout
                 </button>
+
+                <!-- APPEARANCE SETTINGS -->
+                <div class="account-appearance">
+
+                    <p class="appearance-title">Appearance</p>
+
+                    <div class="theme-options">
+
+                        <button
+                            type="button"
+                            class="theme-button"
+                            data-theme-choice="light"
+                            onclick="changeTheme('light')">
+
+                            ☀️ Light
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="theme-button"
+                            data-theme-choice="dark"
+                            onclick="changeTheme('dark')">
+
+                            🌙 Dark
+
+                        </button>
+
+                    </div>
+
+                </div>
 
             </div>
 
