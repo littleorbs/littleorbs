@@ -1,6 +1,7 @@
 
 // =====================================
 // LITTLEORBS CUSTOMER ACCOUNT
+// FIREBASE CUSTOMER ORDERS
 // =====================================
 
 let unsubscribeCustomerOrders = null;
@@ -32,11 +33,25 @@ function formatCustomerOrderDate(timestamp) {
 }
 
 // =====================================
+// STATUS CLASS
+// =====================================
+
+function getCustomerStatusClass(status) {
+    const classes = {
+        Pending: "pending",
+        Processing: "processing",
+        Completed: "completed",
+        Cancelled: "cancelled"
+    };
+
+    return classes[status] || "pending";
+}
+
+// =====================================
 // LOAD CUSTOMER ORDERS
 // =====================================
 
 function loadCustomerOrders(user) {
-
     const container = document.getElementById("customer-orders");
 
     if (!container) return;
@@ -58,7 +73,6 @@ function loadCustomerOrders(user) {
             }));
 
             customerOrders.sort((a, b) => {
-
                 const dateA = a.createdAt?.toDate
                     ? a.createdAt.toDate().getTime()
                     : 0;
@@ -76,8 +90,12 @@ function loadCustomerOrders(user) {
 
             console.error("Customer Orders Error:", error);
 
-            container.innerHTML =
-                "<p>Unable to load orders. Please try again later.</p>";
+            container.innerHTML = `
+                <div class="admin-form">
+                    <h3>Unable to Load Orders</h3>
+                    <p>Please try again later.</p>
+                </div>
+            `;
 
         });
 }
@@ -87,7 +105,6 @@ function loadCustomerOrders(user) {
 // =====================================
 
 function renderCustomerOrders(customerOrders) {
-
     const container = document.getElementById("customer-orders");
 
     if (!container) return;
@@ -95,7 +112,6 @@ function renderCustomerOrders(customerOrders) {
     container.innerHTML = "";
 
     if (customerOrders.length === 0) {
-
         container.innerHTML = `
             <div class="admin-form">
                 <h3>No Orders Yet 🌱</h3>
@@ -109,19 +125,6 @@ function renderCustomerOrders(customerOrders) {
 
     customerOrders.forEach(order => {
 
-        const itemsHTML = (order.items || []).map(item => `
-            <p>
-                ${escapeHTML(item.name)}
-                x ${Number(item.quantity) || 0}
-                - Rs. ${
-                    (
-                        (Number(item.price) || 0) *
-                        (Number(item.quantity) || 0)
-                    ).toLocaleString()
-                }
-            </p>
-        `).join("");
-
         const allowedStatuses = [
             "Pending",
             "Processing",
@@ -133,46 +136,89 @@ function renderCustomerOrders(customerOrders) {
             ? order.status
             : "Pending";
 
+        const itemsHTML = (order.items || []).map(item => {
+
+            const price = Number(item.price) || 0;
+            const quantity = Number(item.quantity) || 0;
+            const subtotal = price * quantity;
+
+            return `
+                <div class="customer-order-item">
+                    <span>
+                        ${escapeHTML(item.name)}
+                        x ${quantity}
+                    </span>
+
+                    <strong>
+                        Rs. ${subtotal.toLocaleString()}
+                    </strong>
+                </div>
+            `;
+
+        }).join("");
+
         const orderElement = document.createElement("div");
 
-        orderElement.className = "admin-order";
+        orderElement.className = "admin-order customer-order";
 
         orderElement.innerHTML = `
-            <h3>Order #${escapeHTML(order.id)}</h3>
+            <div class="customer-order-header">
+
+                <h3>
+                    Order #${escapeHTML(order.id)}
+                </h3>
+
+                <span class="customer-status ${getCustomerStatusClass(status)}">
+                    ${escapeHTML(status)}
+                </span>
+
+            </div>
 
             <p>
                 <strong>Date:</strong>
                 ${escapeHTML(formatCustomerOrderDate(order.createdAt))}
             </p>
 
+            <p>
+                <strong>Customer:</strong>
+                ${escapeHTML(order.customerName || "Not available")}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                ${escapeHTML(order.customerPhone || "Not available")}
+            </p>
+
+            <p>
+                <strong>Address:</strong>
+                ${escapeHTML(order.customerAddress || "Not available")}
+            </p>
+
             <hr>
 
             <h4>Ordered Products</h4>
 
-            ${itemsHTML || "<p>No products found.</p>"}
+            <div class="customer-order-items">
+                ${itemsHTML || "<p>No products found.</p>"}
+            </div>
 
-            <h3>
-                Total: Rs.
-                ${Number(order.total || 0).toLocaleString()}
+            <hr>
+
+            <h3 class="customer-order-total">
+                Total: Rs. ${Number(order.total || 0).toLocaleString()}
             </h3>
-
-            <p>
-                <strong>Order Status:</strong>
-                ${escapeHTML(status)}
-            </p>
         `;
 
         container.appendChild(orderElement);
 
     });
-
 }
 
 // =====================================
 // CUSTOMER LOGOUT
 // =====================================
 
-window.customerLogout = async function () {
+window.customerLogout = async function() {
 
     try {
 
@@ -202,6 +248,11 @@ window.customerLogout = async function () {
 auth.onAuthStateChanged(user => {
 
     if (!user) {
+
+        if (unsubscribeCustomerOrders) {
+            unsubscribeCustomerOrders();
+            unsubscribeCustomerOrders = null;
+        }
 
         window.location.href = "login.html";
 
