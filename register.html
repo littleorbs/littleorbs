@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,115 +6,117 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>LittleOrbs | Create Account</title>
+    <title>LittleOrbs | Customer Registration</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+    <!-- Firebase Initialization -->
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyD-F3RqtknBkneFW9SOXG1zfFwBJxBWniY",
+            authDomain: "littleorbs-bf13d.firebaseapp.com",
+            projectId: "littleorbs-bf13d",
+            storageBucket: "littleorbs-bf13d.firebasestorage.app",
+            messagingSenderId: "991572847756",
+            appId: "1:991572847756:web:76f1cb73f7fa698aa39fa9",
+            measurementId: "G-LYKHE90MY3"
+        };
+
+        try {
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+            }
+
+            window.auth = firebase.auth();
+            window.db = firebase.firestore();
+
+            console.log("LITTLEORBS FIREBASE CONNECTED");
+        } catch (error) {
+            window.firebaseInitError = error.message;
+            console.error("Firebase initialization error:", error);
+        }
+    </script>
+
 </head>
 
 <body>
 
-    <!-- HEADER -->
     <header>
-
-        <a href="index.html" class="logo">
-            LittleOrbs<span>.</span>
-        </a>
+        <a href="index.html" class="logo">LittleOrbs</a>
 
         <nav>
             <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
             <a href="login.html">Login</a>
         </nav>
-
     </header>
 
-    <!-- CUSTOMER REGISTRATION -->
-    <section class="shop">
+    <main class="auth-container">
 
-        <h1>Create Your Account 🌿</h1>
+        <section class="auth-box">
 
-        <p>Join LittleOrbs and discover your little world.</p>
+            <h1>Create Account</h1>
+            <p>Join the LittleOrbs community.</p>
 
-        <div class="admin-form">
+            <form id="register-form" onsubmit="event.preventDefault(); registerCustomer();">
 
-            <label for="register-name">Your Name</label>
+                <label for="register-name">Full Name</label>
+                <input
+                    type="text"
+                    id="register-name"
+                    placeholder="Enter your full name"
+                    required
+                >
 
-            <input
-                type="text"
-                id="register-name"
-                placeholder="Enter your name"
-                autocomplete="name"
-                required
-            >
+                <label for="register-email">Email Address</label>
+                <input
+                    type="email"
+                    id="register-email"
+                    placeholder="Enter your email"
+                    required
+                >
 
-            <label for="register-email">Email Address</label>
+                <label for="register-password">Password</label>
+                <input
+                    type="password"
+                    id="register-password"
+                    placeholder="Create a password"
+                    minlength="6"
+                    required
+                >
 
-            <input
-                type="email"
-                id="register-email"
-                placeholder="Enter your email"
-                autocomplete="email"
-                required
-            >
+                <label for="register-confirm-password">Confirm Password</label>
+                <input
+                    type="password"
+                    id="register-confirm-password"
+                    placeholder="Confirm your password"
+                    minlength="6"
+                    required
+                >
 
-            <label for="register-password">Password</label>
+                <p id="register-message"></p>
 
-            <input
-                type="password"
-                id="register-password"
-                placeholder="Create a password"
-                autocomplete="new-password"
-                minlength="6"
-                required
-            >
+                <button type="submit" id="register-button">
+                    Create Account
+                </button>
 
-            <label for="register-confirm-password">
-                Confirm Password
-            </label>
-
-            <input
-                type="password"
-                id="register-confirm-password"
-                placeholder="Confirm your password"
-                autocomplete="new-password"
-                minlength="6"
-                required
-            >
-
-            <button
-                type="button"
-                id="register-button"
-                onclick="registerCustomer()"
-            >
-                Create Account
-            </button>
-
-            <p id="register-message"></p>
+            </form>
 
             <p>
                 Already have an account?
-                <a href="login.html">Login here</a>
+                <a href="login.html">Login</a>
             </p>
 
-        </div>
+        </section>
 
-    </section>
+    </main>
 
-    <!-- FIREBASE APP SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-
-    <!-- FIREBASE AUTH SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-
-    <!-- FIREBASE FIRESTORE SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
-    <!-- FIREBASE CONNECTION -->
-    <script src="./firebase.js?v=1001"></script>
-
-    <!-- CUSTOMER REGISTRATION -->
-    <script src="./register.js?v=1001"></script>
+    <script src="./register.js?v=1002"></script>
 
 </body>
-
 </html>
-```
