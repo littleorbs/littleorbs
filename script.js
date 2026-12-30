@@ -20,7 +20,7 @@ function applyWebsiteTheme(theme) {
 
     document.documentElement.setAttribute("data-theme", theme);
 
-    localStorage.setItem("littleOrbs-theme", theme);
+    localStorage.setItem("littleorbs-theme", theme);
 
     document.querySelectorAll("[data-theme-choice]").forEach(button => {
 
@@ -52,7 +52,7 @@ function changeTheme(theme) {
 (function() {
 
     const savedTheme =
-        localStorage.getItem("littleOrbs-theme") || "light";
+        localStorage.getItem("littleorbs-theme") || "light";
 
     applyWebsiteTheme(savedTheme);
 
