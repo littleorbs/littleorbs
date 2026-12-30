@@ -1906,3 +1906,21 @@ button {
     gap: 10px;
     flex-wrap: wrap;
 }
+.account-appearance {
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.appearance-title {
+    color: var(--secondary-text);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.account-appearance .theme-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
