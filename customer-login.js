@@ -79,9 +79,9 @@ window.customerLogin = async function () {
 
         message.textContent = "Login successful!";
 
-        // OPEN ACCOUNT
+        // REDIRECT TO HOME PAGE
 
-        window.location.replace("account.html");
+        window.location.replace("index.html");
 
     } catch (error) {
 
