@@ -6,32 +6,22 @@
 window.customerLogin = async function () {
 
     const email = document.getElementById("customer-email").value.trim();
-
     const password = document.getElementById("customer-password").value;
-
     const staySignedIn = document.getElementById("stay-signed-in").checked;
 
     const message = document.getElementById("customer-login-message");
-
     const button = document.getElementById("customer-login-button");
 
     message.style.color = "#315c3b";
 
-    // CHECK EMPTY FIELDS
     if (!email || !password) {
-
         message.textContent = "Please enter your email and password.";
-
         return;
     }
 
-    // CHECK FIREBASE AUTHENTICATION
     if (!window.auth) {
-
         message.style.color = "red";
-
         message.textContent = "Firebase Authentication is not connected.";
-
         return;
     }
 
@@ -40,37 +30,39 @@ window.customerLogin = async function () {
 
     try {
 
-        // SET LOGIN PERSISTENCE
-        const persistence = staySignedIn
-            ? firebase.auth.Auth.Persistence.LOCAL
-            : firebase.auth.Auth.Persistence.SESSION;
+        // LOGIN PERSISTENCE
+        if (staySignedIn) {
+            await window.auth.setPersistence(
+                firebase.auth.Auth.Persistence.LOCAL
+            );
+        } else {
+            await window.auth.setPersistence(
+                firebase.auth.Auth.Persistence.SESSION
+            );
+        }
 
-        await window.auth.setPersistence(persistence);
-
-        // CUSTOMER LOGIN
-        await window.auth.signInWithEmailAndPassword(
+        // SIGN IN
+        const result = await window.auth.signInWithEmailAndPassword(
             email,
             password
         );
 
-        message.style.color = "#315c3b";
+        console.log("LOGIN SUCCESS:", result.user.uid);
 
+        message.style.color = "#315c3b";
         message.textContent = "Login successful!";
 
-        // GO TO CUSTOMER ACCOUNT PAGE
-        window.location.href = "account.html";
+        window.location.replace("account.html");
 
     } catch (error) {
 
-        console.error("Customer Login Error:", error);
+        console.error("LOGIN ERROR:", error);
 
         message.style.color = "red";
 
-        if (
-            error.code === "auth/invalid-credential" ||
+        if (error.code === "auth/invalid-credential" ||
             error.code === "auth/wrong-password" ||
-            error.code === "auth/user-not-found"
-        ) {
+            error.code === "auth/user-not-found") {
 
             message.textContent = "Incorrect email or password.";
 
@@ -78,16 +70,11 @@ window.customerLogin = async function () {
 
             message.textContent = "Please enter a valid email address.";
 
-        } else if (error.code === "auth/network-request-failed") {
-
-            message.textContent = "Network error. Please check your internet connection.";
-
         } else {
 
             message.textContent =
-                "ERROR CODE: " + (error.code || "Unknown") +
-                " | MESSAGE: " + (error.message || "No message");
-
+                (error.code || "ERROR") + ": " +
+                (error.message || "Unknown error");
         }
 
     } finally {
@@ -96,9 +83,7 @@ window.customerLogin = async function () {
         button.textContent = "Login";
 
     }
-
 };
 
-// LOGIN SCRIPT TEST
 console.log("LITTLEORBS CUSTOMER LOGIN SCRIPT LOADED");
 ```
