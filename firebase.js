@@ -1,4 +1,8 @@
 
+// =====================================
+// LITTLEORBS FIREBASE CONFIGURATION
+// =====================================
+
 const firebaseConfig = {
     apiKey: "AIzaSyD-F3RqtknBkneFW9SOXG1zfFwBJxBWniY",
     authDomain: "littleorbs-bf13d.firebaseapp.com",
@@ -9,19 +13,56 @@ const firebaseConfig = {
     measurementId: "G-LYKHE90MY3"
 };
 
+// =====================================
+// FIREBASE INITIALIZATION
+// =====================================
+
 try {
+
+    // Initialize Firebase only once
     if (!firebase.apps.length) {
         firebase.initializeApp(firebaseConfig);
     }
 
+    // Firebase Authentication
     window.auth = firebase.auth();
+
+    // Firebase Firestore
     window.db = firebase.firestore();
 
+    // =====================================
+    // CONNECTION TEST
+    // =====================================
+
     console.log("LITTLEORBS FIREBASE CONNECTED");
-    console.log("AUTH:", window.auth);
-    console.log("DATABASE:", window.db);
+
+    console.log(
+        "PROJECT ID:",
+        firebase.app().options.projectId
+    );
+
+    console.log(
+        "AUTH DOMAIN:",
+        firebase.app().options.authDomain
+    );
+
+    console.log(
+        "AUTH STATUS:",
+        typeof window.auth
+    );
+
+    console.log(
+        "DATABASE STATUS:",
+        typeof window.db
+    );
 
 } catch (error) {
+
     window.firebaseInitError = error.message;
-    console.error("FIREBASE ERROR:", error);
+
+    console.error(
+        "FIREBASE INITIALIZATION ERROR:",
+        error
+    );
+
 }
