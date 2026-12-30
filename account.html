@@ -8,12 +8,17 @@
 
     <title>LittleOrbs | My Account</title>
 
-    <link rel="stylesheet" href="style.css">
-
+    <!-- LOAD SAVED THEME -->
     <script>
-        const savedTheme = localStorage.getItem("littleorbs-theme") || "light";
-        document.documentElement.setAttribute("data-theme", savedTheme);
+        (function () {
+            const savedTheme =
+                localStorage.getItem("littleorbs-theme") || "light";
+
+            document.documentElement.setAttribute("data-theme", savedTheme);
+        })();
     </script>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -102,9 +107,7 @@
                 </div>
 
                 <div id="customer-orders" class="customer-orders-grid">
-
                     <p>Loading your orders...</p>
-
                 </div>
 
             </div>
@@ -131,17 +134,27 @@
 
     <script src="account.js"></script>
 
-    <!-- THEME SCRIPT -->
+    <!-- THEME SYSTEM -->
     <script>
+
         function changeTheme(theme) {
 
-            if (!["light", "dark"].includes(theme)) return;
+            if (theme !== "light" && theme !== "dark") {
+                return;
+            }
 
-            document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.setAttribute(
+                "data-theme",
+                theme
+            );
 
-            localStorage.setItem("littleorbs-theme", theme);
+            localStorage.setItem(
+                "littleorbs-theme",
+                theme
+            );
 
             updateThemeButtons();
+
         }
 
         function updateThemeButtons() {
@@ -149,7 +162,7 @@
             const currentTheme =
                 document.documentElement.getAttribute("data-theme");
 
-            document.querySelectorAll(".theme-button").forEach(button => {
+            document.querySelectorAll("[data-theme-choice]").forEach(button => {
 
                 button.classList.toggle(
                     "active",
@@ -157,9 +170,11 @@
                 );
 
             });
+
         }
 
         updateThemeButtons();
+
     </script>
 
 </body>
