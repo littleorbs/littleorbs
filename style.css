@@ -1881,3 +1881,8 @@ button {
         color 0.25s ease,
         border-color 0.25s ease;
 }
+/* APPEARANCE SECTION SPACING */
+
+.appearance-settings {
+    margin-bottom: 20px;
+}
