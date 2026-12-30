@@ -1,8 +1,5 @@
-```javascript
-alert("FIREBASE.JS STARTED");
 
 try {
-
     const config = {
         apiKey: "AIzaSyD-F3RqtknBkneFW9SOXG1zfFwBJxBWniY",
         authDomain: "littleorbs-bf13d.firebaseapp.com",
@@ -20,19 +17,11 @@ try {
     window.auth = firebase.auth();
     window.db = firebase.firestore();
 
-    alert(
-        "FIREBASE CONNECTED!\n\n" +
-        "AUTH: " + typeof window.auth + "\n" +
-        "DATABASE: " + typeof window.db
-    );
+    console.log("FIREBASE CONNECTED");
+    console.log("AUTH:", window.auth);
+    console.log("DATABASE:", window.db);
 
 } catch (error) {
-
     window.firebaseInitError = error.message;
-
-    alert("FIREBASE ERROR:\n" + error.message);
-
-    console.error(error);
-
+    console.error("FIREBASE ERROR:", error);
 }
-```
