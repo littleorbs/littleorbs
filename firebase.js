@@ -1,11 +1,17 @@
 ```javascript
 // =====================================
 // LITTLEORBS FIREBASE CONNECTION
+// DIAGNOSTIC VERSION
 // =====================================
 
-console.log("FIREBASE.JS EXECUTION STARTED");
+alert("FIREBASE.JS FILE STARTED!");
 
+console.log("Firebase JS execution started.");
+
+// =====================================
 // FIREBASE CONFIGURATION
+// =====================================
+
 const littleOrbsFirebaseConfig = {
     apiKey: "AIzaSyD-F3RqtknBkneFW9SOXG1zfFwBJxBWniY",
     authDomain: "littleorbs-bf13d.firebaseapp.com",
@@ -16,32 +22,68 @@ const littleOrbsFirebaseConfig = {
     measurementId: "G-LYKHE90MY3"
 };
 
+// =====================================
+// CHECK FIREBASE SDK
+// =====================================
+
+if (typeof firebase === "undefined") {
+    throw new Error("Firebase SDK is not loaded.");
+}
+
+// =====================================
+// INITIALIZE FIREBASE
+// =====================================
+
 try {
 
-    // INITIALIZE FIREBASE
     if (!firebase.apps.length) {
         firebase.initializeApp(littleOrbsFirebaseConfig);
     }
 
-    console.log("Firebase App:", firebase.app().name);
+    console.log("Firebase App initialized.");
 
+    // =====================================
     // FIRESTORE
+    // =====================================
+
     window.db = firebase.firestore();
 
-    console.log("Firestore:", typeof window.db);
+    console.log(
+        "Firestore status:",
+        typeof window.db
+    );
 
-    // AUTHENTICATION
+    // =====================================
+    // FIREBASE AUTHENTICATION
+    // =====================================
+
     window.auth = firebase.auth();
 
-    console.log("Authentication:", typeof window.auth);
+    console.log(
+        "Authentication status:",
+        typeof window.auth
+    );
 
-    console.log("LITTLEORBS FIREBASE INITIALIZED!");
+    alert(
+        "AUTH CREATED: " +
+        typeof window.auth
+    );
+
+    console.log("LittleOrbs Firebase Connected!");
 
 } catch (error) {
 
-    console.error("FIREBASE INITIALIZATION ERROR:", error);
-
     window.firebaseInitError = error.message;
+
+    console.error(
+        "FIREBASE INITIALIZATION ERROR:",
+        error
+    );
+
+    alert(
+        "FIREBASE ERROR:\n" +
+        error.message
+    );
 
 }
 ```
