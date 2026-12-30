@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,6 +9,15 @@
     <title>LittleOrbs | Customer Login</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <!-- FIREBASE SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+    <!-- FIREBASE CONNECTION -->
+    <script src="./firebase.js?v=1006"></script>
+
 </head>
 
 <body>
@@ -75,50 +84,9 @@
 
     </section>
 
-    <!-- FIREBASE APP SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-
-    <!-- FIREBASE AUTH SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-
-    <!-- FIREBASE FIRESTORE SDK -->
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
-    <!-- FIREBASE CONNECTION -->
-    <script
-        src="https://littleorbs.github.io/littleorbs/firebase.js?v=1001"
-        onload="alert('FIREBASE FILE LOADED!')"
-        onerror="alert('FIREBASE FILE FAILED TO LOAD!')">
-    </script>
-
-    <!-- FIREBASE TEST -->
-    <script>
-
-        alert(
-            "FIREBASE TEST\n\n" +
-
-            "FIREBASE SDK: " +
-            typeof firebase + "\n\n" +
-
-            "FIREBASE AUTH SDK: " +
-            typeof firebase.auth + "\n\n" +
-
-            "WINDOW AUTH: " +
-            typeof window.auth + "\n\n" +
-
-            "FIRESTORE: " +
-            typeof window.db + "\n\n" +
-
-            "INITIALIZATION ERROR: " +
-            (window.firebaseInitError || "No initialization error reported")
-        );
-
-    </script>
-
-    <!-- CUSTOMER LOGIN -->
-    <script src="./customer-login.js?v=1001"></script>
+    <!-- CUSTOMER LOGIN SCRIPT -->
+    <script src="./customer-login.js?v=1002"></script>
 
 </body>
 
 </html>
-```
