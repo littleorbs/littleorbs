@@ -37,6 +37,7 @@ function formatCustomerOrderDate(timestamp) {
 // =====================================
 
 function getCustomerStatusClass(status) {
+
     const classes = {
         Pending: "pending",
         Processing: "processing",
@@ -52,6 +53,7 @@ function getCustomerStatusClass(status) {
 // =====================================
 
 function loadCustomerOrders(user) {
+
     const container = document.getElementById("customer-orders");
 
     if (!container) return;
@@ -73,6 +75,7 @@ function loadCustomerOrders(user) {
             }));
 
             customerOrders.sort((a, b) => {
+
                 const dateA = a.createdAt?.toDate
                     ? a.createdAt.toDate().getTime()
                     : 0;
@@ -82,6 +85,7 @@ function loadCustomerOrders(user) {
                     : 0;
 
                 return dateB - dateA;
+
             });
 
             renderCustomerOrders(customerOrders);
@@ -91,7 +95,7 @@ function loadCustomerOrders(user) {
             console.error("Customer Orders Error:", error);
 
             container.innerHTML = `
-                <div class="admin-form">
+                <div class="customer-empty-orders">
                     <h3>Unable to Load Orders</h3>
                     <p>Please try again later.</p>
                 </div>
@@ -105,6 +109,7 @@ function loadCustomerOrders(user) {
 // =====================================
 
 function renderCustomerOrders(customerOrders) {
+
     const container = document.getElementById("customer-orders");
 
     if (!container) return;
@@ -112,11 +117,18 @@ function renderCustomerOrders(customerOrders) {
     container.innerHTML = "";
 
     if (customerOrders.length === 0) {
+
         container.innerHTML = `
-            <div class="admin-form">
+            <div class="customer-empty-orders">
+
                 <h3>No Orders Yet 🌱</h3>
+
                 <p>You haven't placed any orders yet.</p>
-                <a href="index.html#shop">Explore Our Collection</a>
+
+                <a href="index.html#shop">
+                    Explore Our Collection
+                </a>
+
             </div>
         `;
 
@@ -136,6 +148,8 @@ function renderCustomerOrders(customerOrders) {
             ? order.status
             : "Pending";
 
+        // PRODUCTS
+
         const itemsHTML = (order.items || []).map(item => {
 
             const price = Number(item.price) || 0;
@@ -144,29 +158,45 @@ function renderCustomerOrders(customerOrders) {
 
             return `
                 <div class="customer-order-item">
-                    <span>
-                        ${escapeHTML(item.name)}
-                        x ${quantity}
-                    </span>
 
-                    <strong>
+                    <div class="order-product-info">
+
+                        <strong>
+                            ${escapeHTML(item.name)}
+                        </strong>
+
+                        <span>
+                            Rs. ${price.toLocaleString()} × ${quantity}
+                        </span>
+
+                    </div>
+
+                    <strong class="order-product-subtotal">
                         Rs. ${subtotal.toLocaleString()}
                     </strong>
+
                 </div>
             `;
 
         }).join("");
 
+        // ORDER CARD
+
         const orderElement = document.createElement("div");
 
-        orderElement.className = "admin-order customer-order";
+        orderElement.className = "customer-order-card";
 
         orderElement.innerHTML = `
+
             <div class="customer-order-header">
 
-                <h3>
-                    Order #${escapeHTML(order.id)}
-                </h3>
+                <div>
+                    <span class="order-label">ORDER ID</span>
+
+                    <h3>
+                        #${escapeHTML(order.id)}
+                    </h3>
+                </div>
 
                 <span class="customer-status ${getCustomerStatusClass(status)}">
                     ${escapeHTML(status)}
@@ -174,44 +204,70 @@ function renderCustomerOrders(customerOrders) {
 
             </div>
 
-            <p>
-                <strong>Date:</strong>
-                ${escapeHTML(formatCustomerOrderDate(order.createdAt))}
-            </p>
+            <div class="customer-order-information">
 
-            <p>
-                <strong>Customer:</strong>
-                ${escapeHTML(order.customerName || "Not available")}
-            </p>
+                <div>
+                    <span class="order-label">ORDER DATE</span>
 
-            <p>
-                <strong>Phone:</strong>
-                ${escapeHTML(order.customerPhone || "Not available")}
-            </p>
+                    <p>
+                        ${escapeHTML(formatCustomerOrderDate(order.createdAt))}
+                    </p>
+                </div>
 
-            <p>
-                <strong>Address:</strong>
-                ${escapeHTML(order.customerAddress || "Not available")}
-            </p>
+                <div>
+                    <span class="order-label">CUSTOMER</span>
 
-            <hr>
+                    <p>
+                        ${escapeHTML(order.customerName || "Not available")}
+                    </p>
+                </div>
 
-            <h4>Ordered Products</h4>
+                <div>
+                    <span class="order-label">PHONE</span>
 
-            <div class="customer-order-items">
-                ${itemsHTML || "<p>No products found.</p>"}
+                    <p>
+                        ${escapeHTML(order.customerPhone || "Not available")}
+                    </p>
+                </div>
+
+                <div>
+                    <span class="order-label">ADDRESS</span>
+
+                    <p>
+                        ${escapeHTML(order.customerAddress || "Not available")}
+                    </p>
+                </div>
+
             </div>
 
-            <hr>
+            <div class="customer-order-products">
 
-            <h3 class="customer-order-total">
-                Total: Rs. ${Number(order.total || 0).toLocaleString()}
-            </h3>
+                <h4>Ordered Products 🌿</h4>
+
+                <div class="customer-order-items">
+
+                    ${itemsHTML || "<p>No products found.</p>"}
+
+                </div>
+
+            </div>
+
+            <div class="customer-order-footer">
+
+                <span>Total Amount</span>
+
+                <strong>
+                    Rs. ${Number(order.total || 0).toLocaleString()}
+                </strong>
+
+            </div>
+
         `;
 
         container.appendChild(orderElement);
 
     });
+
 }
 
 // =====================================
