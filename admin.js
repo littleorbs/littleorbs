@@ -25,7 +25,7 @@ function escapeHTML(value) {
 }
 
 // =====================================
-// LOAD PRODUCTS FROM FIREBASE
+// LOAD PRODUCTS
 // =====================================
 
 function displayProducts() {
@@ -328,7 +328,7 @@ async function deleteProduct(index) {
 }
 
 // =====================================
-// LOAD ORDERS FROM FIREBASE
+// LOAD ORDERS
 // =====================================
 
 function displayOrders() {
@@ -345,13 +345,12 @@ function displayOrders() {
                 ...doc.data()
             }));
 
-            // Newest orders first
             orders.sort((a, b) => {
-                const dateA = a.createdAt && a.createdAt.toDate
+                const dateA = a.createdAt?.toDate
                     ? a.createdAt.toDate().getTime()
                     : 0;
 
-                const dateB = b.createdAt && b.createdAt.toDate
+                const dateB = b.createdAt?.toDate
                     ? b.createdAt.toDate().getTime()
                     : 0;
 
@@ -368,7 +367,7 @@ function displayOrders() {
 }
 
 // =====================================
-// FORMAT ORDER DATE
+// FORMAT DATE
 // =====================================
 
 function formatOrderDate(timestamp) {
@@ -406,7 +405,22 @@ function updateOrderStatistics() {
 }
 
 // =====================================
-// RENDER ORDERS
+// ORDER STATUS CLASS
+// =====================================
+
+function getOrderStatusClass(status) {
+    const classes = {
+        Pending: "pending",
+        Processing: "processing",
+        Completed: "completed",
+        Cancelled: "cancelled"
+    };
+
+    return classes[status] || "pending";
+}
+
+// =====================================
+// RENDER SMALL ORDER CARDS
 // =====================================
 
 function renderOrders() {
@@ -424,63 +438,105 @@ function renderOrders() {
     }
 
     orders.forEach(order => {
-        const itemsHTML = (order.items || []).map(item => `
-            <p>
-                ${escapeHTML(item.name)}
-                x ${Number(item.quantity) || 0}
-                - Rs. ${
-                    ((Number(item.price) || 0) *
-                    (Number(item.quantity) || 0)).toLocaleString()
-                }
-            </p>
-        `).join("");
+        const allowedStatuses = [
+            "Pending",
+            "Processing",
+            "Completed",
+            "Cancelled"
+        ];
+
+        const status = allowedStatuses.includes(order.status)
+            ? order.status
+            : "Pending";
+
+        const itemsHTML = (order.items || []).map(item => {
+            const price = Number(item.price) || 0;
+            const quantity = Number(item.quantity) || 0;
+            const subtotal = price * quantity;
+
+            return `
+                <div class="admin-order-item">
+                    <span>
+                        ${escapeHTML(item.name)} × ${quantity}
+                    </span>
+
+                    <strong>
+                        Rs. ${subtotal.toLocaleString()}
+                    </strong>
+                </div>
+            `;
+        }).join("");
 
         const orderElement = document.createElement("div");
-        orderElement.className = "admin-order";
+
+        orderElement.className = "admin-order-card";
 
         orderElement.innerHTML = `
-            <h3>Order #${escapeHTML(order.id)}</h3>
+            <div class="admin-order-card-header">
+                <div>
+                    <span class="admin-order-label">ORDER</span>
+                    <h3>#${escapeHTML(order.id)}</h3>
+                </div>
 
-            <p><strong>Customer:</strong>
-                ${escapeHTML(order.customerName)}
-            </p>
+                <span class="admin-order-status ${getOrderStatusClass(status)}">
+                    ${escapeHTML(status)}
+                </span>
+            </div>
 
-            <p><strong>Phone:</strong>
-                ${escapeHTML(order.customerPhone)}
-            </p>
+            <div class="admin-order-card-info">
+                <p>
+                    <strong>Customer</strong>
+                    <span>${escapeHTML(order.customerName || "N/A")}</span>
+                </p>
 
-            <p><strong>Address:</strong>
-                ${escapeHTML(order.customerAddress)}
-            </p>
+                <p>
+                    <strong>Phone</strong>
+                    <span>${escapeHTML(order.customerPhone || "N/A")}</span>
+                </p>
 
-            <p><strong>Date:</strong>
-                ${escapeHTML(formatOrderDate(order.createdAt))}
-            </p>
+                <p>
+                    <strong>Address</strong>
+                    <span>${escapeHTML(order.customerAddress || "N/A")}</span>
+                </p>
 
-            <hr>
+                <p>
+                    <strong>Date</strong>
+                    <span>${escapeHTML(formatOrderDate(order.createdAt))}</span>
+                </p>
+            </div>
 
-            <h4>Ordered Products</h4>
+            <div class="admin-order-card-products">
+                <h4>Ordered Products</h4>
 
-            ${itemsHTML}
+                ${itemsHTML || "<p>No products found.</p>"}
+            </div>
 
-            <h3>Total: Rs. ${Number(order.total || 0).toLocaleString()}</h3>
+            <div class="admin-order-card-total">
+                <span>Total</span>
+                <strong>
+                    Rs. ${Number(order.total || 0).toLocaleString()}
+                </strong>
+            </div>
 
-            <label>Order Status:</label>
+            <div class="admin-order-card-actions">
+                <label>Update Status</label>
 
-            <select class="order-status">
-                <option value="Pending">Pending</option>
-                <option value="Processing">Processing</option>
-                <option value="Completed">Completed</option>
-                <option value="Cancelled">Cancelled</option>
-            </select>
+                <select class="order-status">
+                    <option value="Pending">Pending</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
 
-            <button type="button" class="delete-order-button">
-                Delete Order
-            </button>
+                <button type="button" class="delete-order-button">
+                    Delete Order
+                </button>
+            </div>
         `;
 
         const statusSelect = orderElement.querySelector(".order-status");
-        statusSelect.value = order.status || "Pending";
+
+        statusSelect.value = status;
 
         statusSelect.addEventListener("change", function() {
             changeOrderStatus(order.id, this.value);
