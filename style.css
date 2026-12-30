@@ -186,7 +186,7 @@ nav a:hover,
     position: absolute;
     z-index: -1;
     top: -300px;
-    left: -250px;
+    left: -240px;
     width: 1050px;
     height: 1050px;
     background: var(--hero-decoration);
