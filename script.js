@@ -4,7 +4,59 @@
 // FIREBASE PRODUCTS + CUSTOMER ORDERS
 // CUSTOMER AUTHENTICATION
 // FLOATING CART BUTTON
+// GLOBAL LIGHT / DARK THEME
 // =====================================
+
+
+// =====================================
+// GLOBAL THEME SYSTEM
+// =====================================
+
+function applyWebsiteTheme(theme) {
+
+    if (theme !== "light" && theme !== "dark") {
+        theme = "light";
+    }
+
+    document.documentElement.setAttribute("data-theme", theme);
+
+    localStorage.setItem("littleOrbs-theme", theme);
+
+    document.querySelectorAll("[data-theme-choice]").forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.themeChoice === theme
+        );
+
+    });
+
+}
+
+
+// =====================================
+// CHANGE THEME
+// =====================================
+
+function changeTheme(theme) {
+
+    applyWebsiteTheme(theme);
+
+}
+
+
+// =====================================
+// LOAD SAVED THEME
+// =====================================
+
+(function() {
+
+    const savedTheme =
+        localStorage.getItem("littleOrbs-theme") || "light";
+
+    applyWebsiteTheme(savedTheme);
+
+})();
 
 
 // =====================================
@@ -32,7 +84,9 @@ const defaultImages = {
 // =====================================
 
 function saveProducts() {
+
     localStorage.setItem("littleOrbsProducts", JSON.stringify(products));
+
 }
 
 
@@ -41,8 +95,11 @@ function saveProducts() {
 // =====================================
 
 function getStock(name) {
+
     const product = products.find(p => p.name === name);
+
     return product ? Number(product.stock) || 0 : 0;
+
 }
 
 
@@ -75,7 +132,9 @@ function loadProductsFromFirebase() {
             });
 
             saveProducts();
+
             displayProducts();
+
             updateCart();
 
             console.log("Products loaded from Firebase!");
@@ -102,19 +161,25 @@ function loadProductsFromFirebase() {
 function updateCustomerHeader(user) {
 
     const loginLink = document.getElementById("account-login-link");
+
     const registerLink = document.getElementById("account-register-link");
+
     const accountLink = document.getElementById("my-account-link");
 
     if (user) {
 
         if (loginLink) loginLink.style.display = "none";
+
         if (registerLink) registerLink.style.display = "none";
+
         if (accountLink) accountLink.style.display = "inline-block";
 
     } else {
 
         if (loginLink) loginLink.style.display = "inline-block";
+
         if (registerLink) registerLink.style.display = "inline-block";
+
         if (accountLink) accountLink.style.display = "none";
 
     }
