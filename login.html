@@ -13,7 +13,9 @@
 
 <body>
 
+    <!-- HEADER -->
     <header>
+
         <a href="index.html" class="logo">
             LittleOrbs<span>.</span>
         </a>
@@ -22,8 +24,10 @@
             <a href="index.html">Home</a>
             <a href="register.html">Create Account</a>
         </nav>
+
     </header>
 
+    <!-- CUSTOMER LOGIN -->
     <section class="shop">
 
         <h1>Welcome Back 🌿</h1>
@@ -32,7 +36,9 @@
 
         <div class="admin-form">
 
-            <label for="customer-email">Email Address</label>
+            <label for="customer-email">
+                Email Address
+            </label>
 
             <input
                 type="email"
@@ -42,7 +48,9 @@
                 required
             >
 
-            <label for="customer-password">Password</label>
+            <label for="customer-password">
+                Password
+            </label>
 
             <input
                 type="password"
@@ -71,13 +79,16 @@
 
     </section>
 
+    <!-- FIREBASE SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
-    <script src="firebase.js"></script>
+    <!-- FIREBASE CONNECTION -->
+    <script src="firebase.js?v=2"></script>
 
-    <script src="customer-login.js"></script>
+    <!-- CUSTOMER LOGIN -->
+    <script src="customer-login.js?v=2"></script>
 
 </body>
 
