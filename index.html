@@ -31,6 +31,19 @@
             <a href="#about">Our Story</a>
             <a href="#contact">Contact</a>
             <a href="#cart" class="nav-cart">Cart 🛒</a>
+
+            <!-- CUSTOMER ACCOUNT LINKS -->
+            <a href="login.html" id="account-login-link">
+                Login
+            </a>
+
+            <a href="register.html" id="account-register-link">
+                Register
+            </a>
+
+            <a href="account.html" id="my-account-link" style="display:none;">
+                My Account
+            </a>
         </nav>
 
     </header>
@@ -206,7 +219,7 @@
 
                 <h2>Complete Your Order 🌿</h2>
 
-                <p>Fill in your details to place your order.</p>
+                <p>Login to your account before placing your order.</p>
 
             </div>
 
@@ -265,7 +278,6 @@
 
                         <h3>📦 Delivery Details</h3>
 
-
                         <input
                             type="text"
                             id="customer-name"
@@ -273,14 +285,12 @@
                             required
                         >
 
-
                         <input
                             type="tel"
                             id="customer-phone"
                             placeholder="Your Phone Number"
                             required
                         >
-
 
                         <textarea
                             id="customer-address"
@@ -290,9 +300,15 @@
 
 
                         <!-- ORDER BUTTON -->
-                        <button type="submit" class="order-button">
-                            Send Order via WhatsApp
+                        <button
+                            type="submit"
+                            id="place-order-button"
+                            class="order-button"
+                        >
+                            Login to Place Order
                         </button>
+
+                        <p id="checkout-message"></p>
 
                     </div>
 
@@ -335,10 +351,19 @@
     </div>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- FIREBASE SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+
+    <!-- FIREBASE CONNECTION -->
     <script src="firebase.js"></script>
+
+
+    <!-- MAIN JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
