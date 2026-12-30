@@ -1869,3 +1869,20 @@ button {
         border-color 0.25s ease,
         box-shadow 0.25s ease;
 }
+/* =====================================
+   REMOVE ALL HERO DECORATIONS
+===================================== */
+
+.hero::before {
+    display: none !important;
+    content: none !important;
+}
+
+.hero-decoration {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+.hero {
+    background: var(--page-bg) !important;
+}
