@@ -66,7 +66,13 @@ function loadCustomerOrders(user) {
         unsubscribeCustomerOrders = null;
     }
 
-    unsubscribeCustomerOrders = db.collection("orders")
+    if (!window.db) {
+        container.innerHTML = "<p>Database connection unavailable.</p>";
+        return;
+    }
+
+    unsubscribeCustomerOrders = window.db
+        .collection("orders")
         .where("userId", "==", user.uid)
         .onSnapshot(snapshot => {
 
@@ -121,15 +127,12 @@ function renderCustomerOrders(customerOrders) {
 
         container.innerHTML = `
             <div class="customer-empty-orders">
-
                 <h3>No Orders Yet 🌱</h3>
-
                 <p>You haven't placed any orders yet.</p>
 
                 <a href="index.html#shop">
                     Explore Our Collection
                 </a>
-
             </div>
         `;
 
@@ -284,9 +287,14 @@ window.customerLogout = async function() {
             unsubscribeCustomerOrders = null;
         }
 
-        await auth.signOut();
+        if (!window.auth) {
+            alert("Firebase Authentication is unavailable.");
+            return;
+        }
 
-        window.location.href = "login.html";
+        await window.auth.signOut();
+
+        window.location.replace("login.html");
 
     } catch (error) {
 
@@ -302,31 +310,45 @@ window.customerLogout = async function() {
 // CHECK CUSTOMER LOGIN
 // =====================================
 
-auth.onAuthStateChanged(user => {
+if (window.auth) {
 
-    if (!user) {
+    window.auth.onAuthStateChanged(user => {
 
-        if (unsubscribeCustomerOrders) {
-            unsubscribeCustomerOrders();
-            unsubscribeCustomerOrders = null;
+        if (!user) {
+
+            if (unsubscribeCustomerOrders) {
+                unsubscribeCustomerOrders();
+                unsubscribeCustomerOrders = null;
+            }
+
+            window.location.replace("login.html");
+
+            return;
         }
 
-        window.location.href = "login.html";
+        const nameElement = document.getElementById("account-name");
+        const emailElement = document.getElementById("account-email");
 
-        return;
-    }
+        if (nameElement) {
+            nameElement.textContent = user.displayName || "Customer";
+        }
 
-    const nameElement = document.getElementById("account-name");
-    const emailElement = document.getElementById("account-email");
+        if (emailElement) {
+            emailElement.textContent = user.email || "";
+        }
 
-    if (nameElement) {
-        nameElement.textContent = user.displayName || "Customer";
-    }
+        loadCustomerOrders(user);
 
-    if (emailElement) {
-        emailElement.textContent = user.email || "";
-    }
+    }, error => {
 
-    loadCustomerOrders(user);
+        console.error("Authentication State Error:", error);
 
-});
+    });
+
+} else {
+
+    console.error("Firebase Authentication is not connected.");
+
+}
+
+console.log("LITTLEORBS CUSTOMER ACCOUNT SCRIPT LOADED");
