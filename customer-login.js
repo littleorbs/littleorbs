@@ -1,4 +1,4 @@
-
+```javascript
 // =====================================
 // LITTLEORBS CUSTOMER LOGIN
 // =====================================
@@ -7,6 +7,9 @@ window.customerLogin = async function () {
 
     const email = document.getElementById("customer-email").value.trim();
     const password = document.getElementById("customer-password").value;
+
+    const staySignedIn =
+        document.getElementById("stay-signed-in").checked;
 
     const message = document.getElementById("customer-login-message");
     const button = document.getElementById("customer-login-button");
@@ -30,6 +33,13 @@ window.customerLogin = async function () {
     button.textContent = "Logging in...";
 
     try {
+
+        // SET LOGIN PERSISTENCE
+        const persistence = staySignedIn
+            ? firebase.auth.Auth.Persistence.LOCAL
+            : firebase.auth.Auth.Persistence.SESSION;
+
+        await window.auth.setPersistence(persistence);
 
         // CUSTOMER LOGIN
         await window.auth.signInWithEmailAndPassword(
@@ -76,3 +86,4 @@ window.customerLogin = async function () {
     }
 
 };
+```
