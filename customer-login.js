@@ -18,12 +18,18 @@ window.customerLogin = async function () {
         return;
     }
 
+    if (!window.auth) {
+        message.style.color = "red";
+        message.textContent = "Firebase Authentication is not connected.";
+        return;
+    }
+
     button.disabled = true;
     button.textContent = "Logging in...";
 
     try {
 
-        await auth.signInWithEmailAndPassword(email, password);
+        await window.auth.signInWithEmailAndPassword(email, password);
 
         message.style.color = "#315c3b";
         message.textContent = "Login successful!";
@@ -36,29 +42,9 @@ window.customerLogin = async function () {
 
         message.style.color = "red";
 
-        if (
-            error.code === "auth/invalid-credential" ||
-            error.code === "auth/wrong-password" ||
-            error.code === "auth/user-not-found"
-        ) {
-
-            message.textContent = "Incorrect email or password.";
-
-        } else if (error.code === "auth/invalid-email") {
-
-            message.textContent = "Please enter a valid email.";
-
-        } else if (error.code === "auth/user-disabled") {
-
-            message.textContent = "This account has been disabled.";
-
-        } else {
-
-            message.textContent =
-                "ERROR CODE: " + (error.code || "Unknown") +
-                " | MESSAGE: " + (error.message || "No message");
-
-        }
+        message.textContent =
+            "ERROR CODE: " + (error.code || "Unknown") +
+            " | MESSAGE: " + (error.message || "No message");
 
     } finally {
 
