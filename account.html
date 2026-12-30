@@ -13,6 +13,7 @@
 
 <body>
 
+    <!-- HEADER -->
     <header>
         <a href="index.html" class="logo">
             LittleOrbs<span>.</span>
@@ -24,49 +25,64 @@
         </nav>
     </header>
 
-    <section class="shop">
 
-        <h1>My Account 🌿</h1>
+    <!-- ACCOUNT SECTION -->
+    <section class="account-section">
 
-        <div class="admin-form">
+        <div class="account-container">
 
-            <h2>Account Details</h2>
+            <h1>My Account 🌿</h1>
 
+            <!-- ACCOUNT DETAILS -->
+            <div class="account-profile">
+
+                <h2>Account Details</h2>
+
+                <p>
+                    <strong>Name:</strong>
+                    <span id="account-name">Loading...</span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span id="account-email">Loading...</span>
+                </p>
+
+                <button
+                    type="button"
+                    onclick="customerLogout()"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+
+            <!-- CUSTOMER ORDERS -->
+            <h2>My Orders 📦</h2>
+
+            <p>Check your orders and their current status.</p>
+
+            <div id="customer-orders">
+
+                <p>Loading your orders...</p>
+
+            </div>
+
+
+            <!-- CONTINUE SHOPPING -->
             <p>
-                <strong>Name:</strong>
-                <span id="account-name">Loading...</span>
+                <a href="index.html#shop">
+                    Continue Shopping
+                </a>
             </p>
 
-            <p>
-                <strong>Email:</strong>
-                <span id="account-email">Loading...</span>
-            </p>
-
-            <button
-                type="button"
-                onclick="customerLogout()"
-            >
-                Logout
-            </button>
-
         </div>
-
-        <h2>My Orders 📦</h2>
-
-        <p>Check your orders and their current status.</p>
-
-        <div id="customer-orders">
-
-            <p>Loading your orders...</p>
-
-        </div>
-
-        <p>
-            <a href="index.html#shop">Continue Shopping</a>
-        </p>
 
     </section>
 
+
+    <!-- FIREBASE -->
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
