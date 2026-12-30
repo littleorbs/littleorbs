@@ -1,3 +1,4 @@
+
 /* =====================================
    LITTLEORBS WEBSITE
    GLOBAL LIGHT / DARK THEME
@@ -249,7 +250,7 @@ nav a:hover,
     transform: translateY(-3px);
 }
 
-/* HERO DECORATION */
+/* HERO DECORATION - UPDATED RIGHT SHAPE */
 
 .hero-decoration {
     display: block;
@@ -258,14 +259,11 @@ nav a:hover,
     width: 38%;
     max-width: 480px;
     height: 300px;
-    border-radius: 50% 10% 50% 10%;
-    background: linear-gradient(
-        135deg,
-        var(--card-bg),
-        var(--hero-decoration),
-        var(--section-bg)
-    );
-    box-shadow: 15px 15px 0 var(--soft-bg);
+    margin-top: 70px;
+
+    background: var(--hero-decoration);
+
+    border-radius: 0 0 0 65%;
 }
 
 .hero-image-box {
@@ -1725,6 +1723,7 @@ textarea::placeholder {
     .hero-decoration {
         width: 85%;
         height: 220px;
+        margin-top: 0;
     }
 
     .about-section {
