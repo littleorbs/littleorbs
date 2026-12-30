@@ -9,6 +9,11 @@
     <title>LittleOrbs | My Account</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <script>
+        const savedTheme = localStorage.getItem("littleorbs-theme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
 </head>
 
 <body>
@@ -31,6 +36,39 @@
         <div class="account-container">
 
             <h1>My Account 🌿</h1>
+
+            <!-- APPEARANCE SETTINGS -->
+            <div class="account-profile appearance-settings">
+
+                <h2>Appearance 🎨</h2>
+
+                <p>Choose your preferred website theme.</p>
+
+                <div class="theme-options">
+
+                    <button
+                        type="button"
+                        class="theme-button"
+                        data-theme-choice="light"
+                        onclick="changeTheme('light')">
+
+                        ☀️ Light Mode
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="theme-button"
+                        data-theme-choice="dark"
+                        onclick="changeTheme('dark')">
+
+                        🌙 Dark Mode
+
+                    </button>
+
+                </div>
+
+            </div>
 
             <!-- ACCOUNT DETAILS -->
             <div class="account-profile">
@@ -92,6 +130,37 @@
     <script src="firebase.js"></script>
 
     <script src="account.js"></script>
+
+    <!-- THEME SCRIPT -->
+    <script>
+        function changeTheme(theme) {
+
+            if (!["light", "dark"].includes(theme)) return;
+
+            document.documentElement.setAttribute("data-theme", theme);
+
+            localStorage.setItem("littleorbs-theme", theme);
+
+            updateThemeButtons();
+        }
+
+        function updateThemeButtons() {
+
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            document.querySelectorAll(".theme-button").forEach(button => {
+
+                button.classList.toggle(
+                    "active",
+                    button.dataset.themeChoice === currentTheme
+                );
+
+            });
+        }
+
+        updateThemeButtons();
+    </script>
 
 </body>
 
