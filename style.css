@@ -1780,3 +1780,198 @@ body {
     }
 
 }
+
+ 
+/* =====================================
+   LITTLEORBS CUSTOMER ACCOUNT
+===================================== */
+
+.account-section {
+    min-height: 70vh;
+    padding: 70px 8%;
+    background: #faf9f5;
+}
+
+.account-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ACCOUNT PROFILE */
+
+.account-profile {
+    background: #e9eee5;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 35px;
+    border: 1px solid #dce5d8;
+}
+
+.account-profile h2 {
+    color: #315c3b;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.account-profile p {
+    color: #657466;
+    margin: 8px 0;
+}
+
+.account-profile button {
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: #315c3b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.account-profile button:hover {
+    background: #203e28;
+}
+
+/* CUSTOMER ORDERS */
+
+#customer-orders {
+    margin-top: 25px;
+}
+
+.customer-order {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    border: 1px solid #e8ebe5;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.customer-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.customer-order-header h3 {
+    color: #315c3b;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.customer-order p {
+    color: #657466;
+    line-height: 1.8;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.customer-order hr {
+    border: none;
+    border-top: 1px solid #edf0e8;
+    margin: 18px 0;
+}
+
+.customer-order h4 {
+    color: #315c3b;
+    margin-bottom: 15px;
+}
+
+.customer-order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f1ed;
+    color: #657466;
+}
+
+.customer-order-item strong {
+    color: #315c3b;
+    white-space: nowrap;
+}
+
+.customer-order-total {
+    color: #315c3b;
+    text-align: right;
+    margin-top: 20px;
+}
+
+/* ORDER STATUS */
+
+.customer-status {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* PENDING */
+
+.customer-status.pending {
+    background: #fff3d6;
+    color: #946200;
+}
+
+/* PROCESSING */
+
+.customer-status.processing {
+    background: #e2efff;
+    color: #2864a5;
+}
+
+/* COMPLETED */
+
+.customer-status.completed {
+    background: #e1f3e5;
+    color: #26733b;
+}
+
+/* CANCELLED */
+
+.customer-status.cancelled {
+    background: #fbe5e5;
+    color: #a33b3b;
+}
+
+/* CUSTOMER ACCOUNT MOBILE */
+
+@media (max-width: 600px) {
+
+    .account-section {
+        padding: 40px 5%;
+    }
+
+    .account-profile {
+        padding: 22px;
+    }
+
+    .account-profile h2 {
+        font-size: 25px;
+    }
+
+    .customer-order {
+        padding: 18px;
+    }
+
+    .customer-order-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .customer-order-item {
+        font-size: 13px;
+    }
+
+    .customer-order-total {
+        font-size: 19px;
+    }
+
+}
+
