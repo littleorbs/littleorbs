@@ -1724,3 +1724,111 @@ footer small {
         width: 100%;
     }
 }
+
+/* =====================================
+   LITTLEORBS THEME SYSTEM
+===================================== */
+
+/* LIGHT MODE */
+
+:root,
+[data-theme="light"] {
+    --page-bg: #f8f7f0;
+    --card-bg: #ffffff;
+    --text-color: #263b2b;
+    --secondary-text: #647565;
+    --border-color: #e5e8df;
+    --button-bg: #315c3b;
+    --button-text: #ffffff;
+}
+
+/* DARK MODE */
+
+[data-theme="dark"] {
+    --page-bg: #17231d;
+    --card-bg: #26382d;
+    --text-color: #f2f5ed;
+    --secondary-text: #c0cdbf;
+    --border-color: #3b5142;
+    --button-bg: #8aaa80;
+    --button-text: #17231d;
+}
+
+/* ACCOUNT THEME */
+
+body {
+    background: var(--page-bg);
+    color: var(--text-color);
+    transition: background 0.25s, color 0.25s;
+}
+
+header,
+.account-profile,
+.customer-order-card {
+    background: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.account-section,
+.account-container,
+.customer-orders-section {
+    color: var(--text-color);
+}
+
+.account-profile p,
+.orders-heading p {
+    color: var(--secondary-text);
+}
+
+.account-profile strong {
+    color: var(--text-color);
+}
+
+/* THEME BUTTONS */
+
+.theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.theme-button {
+    padding: 12px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.theme-button:hover {
+    transform: translateY(-2px);
+}
+
+.theme-button.active {
+    background: var(--button-bg);
+    color: var(--button-text);
+    border-color: var(--button-bg);
+}
+
+/* ACCOUNT BUTTONS */
+
+.account-profile button {
+    background: var(--button-bg);
+    color: var(--button-text);
+}
+
+@media (max-width: 500px) {
+    .theme-options {
+        flex-direction: column;
+    }
+
+    .theme-button {
+        width: 100%;
+    }
+}
+
