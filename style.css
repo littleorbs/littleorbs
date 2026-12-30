@@ -1975,3 +1975,36 @@ body {
 
 }
 
+/* =====================================
+   ADD TO CART SUCCESS MESSAGE
+===================================== */
+
+.cart-success-message {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: #e9f3e8;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.cart-success-message p {
+    color: #315c3b;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.view-cart-button {
+    background: #315c3b;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.view-cart-button:hover {
+    background: #203e28;
+}
+
