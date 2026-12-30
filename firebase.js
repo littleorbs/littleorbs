@@ -13,16 +13,31 @@ const firebaseConfig = {
     measurementId: "G-LYKHE90MY3"
 };
 
+// =====================================
 // INITIALIZE FIREBASE
+// =====================================
+
 if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
 }
 
+// =====================================
 // FIRESTORE CONNECTION
-window.db = firebase.firestore();
+// =====================================
 
+const db = firebase.firestore();
+window.db = db;
+
+// =====================================
 // AUTHENTICATION CONNECTION
-window.auth = firebase.auth();
+// =====================================
+
+const auth = firebase.auth();
+window.auth = auth;
+
+// =====================================
+// CONNECTION STATUS
+// =====================================
 
 console.log("LittleOrbs Firebase Connected!");
 console.log("LittleOrbs Authentication Connected!");
