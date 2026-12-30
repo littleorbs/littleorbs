@@ -39,6 +39,10 @@ html[data-theme="light"] {
 
     --shadow-color: #00000012;
     --hero-decoration: #dce8d8;
+
+    --danger: #a33b3b;
+    --danger-hover: #702525;
+    --disabled-bg: #999999;
 }
 
 html[data-theme="dark"] {
@@ -61,6 +65,10 @@ html[data-theme="dark"] {
 
     --shadow-color: #00000040;
     --hero-decoration: #2d392f;
+
+    --danger: #d66b6b;
+    --danger-hover: #b94b4b;
+    --disabled-bg: #626962;
 }
 
 /* =====================================
@@ -121,7 +129,7 @@ header {
 
 .main-header .logo span,
 footer .logo span {
-    color: #9baf78;
+    color: var(--accent);
 }
 
 nav a {
@@ -143,10 +151,7 @@ nav a {
     margin-left: 0;
 }
 
-nav a:hover {
-    color: var(--accent);
-}
-
+nav a:hover,
 .main-header nav a:hover {
     color: var(--accent);
 }
@@ -443,7 +448,7 @@ nav a:hover {
 }
 
 .product-card button:disabled {
-    background: #999;
+    background: var(--disabled-bg);
     color: white;
     cursor: not-allowed;
     opacity: 0.7;
@@ -576,7 +581,7 @@ nav a:hover {
 }
 
 #detail-add-button:disabled {
-    background-color: #999;
+    background-color: var(--disabled-bg);
     color: white;
     cursor: not-allowed;
     opacity: 0.7;
@@ -661,7 +666,7 @@ nav a:hover {
 }
 
 .remove-button {
-    background: #a33b3b;
+    background: var(--danger);
     color: white;
     border: none;
     padding: 9px 14px;
@@ -670,7 +675,7 @@ nav a:hover {
 }
 
 .clear-cart-button {
-    background-color: #8b3030;
+    background-color: var(--danger);
     color: white;
     border: none;
     padding: 12px 25px;
@@ -681,7 +686,7 @@ nav a:hover {
 }
 
 .clear-cart-button:hover {
-    background-color: #632020;
+    background-color: var(--danger-hover);
 }
 
 /* =====================================
@@ -927,32 +932,38 @@ nav a:hover {
 }
 
 /* =====================================
-   FOOTER
+   FOOTER - GLOBAL THEME
 ===================================== */
 
 footer {
+    width: 100%;
     text-align: center;
     padding: 40px 20px;
-    background: #263b2b;
-    color: white;
+    background: var(--section-bg);
+    color: var(--text-color);
+    border-top: 1px solid var(--border-color);
 }
 
 footer .logo {
     display: inline-block;
-    color: white;
+    color: var(--accent);
     font-family: 'Playfair Display', serif;
     font-size: 28px;
     text-decoration: none;
     margin-bottom: 12px;
 }
 
+footer .logo span {
+    color: var(--accent);
+}
+
 footer p {
-    color: #c5d0c2;
+    color: var(--secondary-text);
     margin-bottom: 15px;
 }
 
 footer small {
-    color: #aab8a7;
+    color: var(--secondary-text);
 }
 
 /* =====================================
@@ -1060,7 +1071,7 @@ footer small {
 }
 
 .admin-product button:last-child {
-    background: #a33b3b;
+    background: var(--danger);
     color: white;
 }
 
@@ -1618,13 +1629,13 @@ footer small {
     padding: 9px;
     border: none;
     border-radius: 8px;
-    background: #8b3030;
+    background: var(--danger);
     color: white;
     cursor: pointer;
 }
 
 .admin-order-card-actions .delete-order-button:hover {
-    background: #702525;
+    background: var(--danger-hover);
 }
 
 /* =====================================
@@ -1640,6 +1651,38 @@ select {
 input::placeholder,
 textarea::placeholder {
     color: var(--secondary-text);
+}
+
+/* =====================================
+   THEME SWITCH BUTTONS
+===================================== */
+
+.theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.theme-button {
+    padding: 12px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.theme-button:hover {
+    transform: translateY(-2px);
+}
+
+.theme-button.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
 }
 
 /* =====================================
@@ -1810,48 +1853,6 @@ textarea::placeholder {
 
     .customer-order-card,
     .admin-order-card {
-        width: 100%;
-    }
-}
-
-/* =====================================
-   THEME SWITCH BUTTONS
-===================================== */
-
-.theme-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 18px;
-}
-
-.theme-button {
-    padding: 12px 18px;
-    border: 1px solid var(--border-color);
-    border-radius: 9px;
-    background: var(--card-bg);
-    color: var(--text-color);
-    cursor: pointer;
-    font-size: 14px;
-    transition: 0.2s;
-}
-
-.theme-button:hover {
-    transform: translateY(-2px);
-}
-
-.theme-button.active {
-    background: var(--accent);
-    color: var(--accent-text);
-    border-color: var(--accent);
-}
-
-@media (max-width: 500px) {
-    .theme-options {
-        flex-direction: column;
-    }
-
-    .theme-button {
         width: 100%;
     }
 }
