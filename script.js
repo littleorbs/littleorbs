@@ -91,6 +91,65 @@ function updateCustomerHeader(user) {
 }
 
 // =====================================
+// CART NAVIGATION
+// =====================================
+
+function goToCart() {
+    const cartSection = document.getElementById("cart");
+
+    if (cartSection) {
+        cartSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    } else {
+        alert("Please open the shopping cart section.");
+    }
+}
+
+// =====================================
+// SHOW ADDED MESSAGE
+// =====================================
+
+function showAddedButton(button) {
+    if (!button) return;
+
+    button.textContent = "Added to Cart ✓";
+    button.disabled = true;
+
+    const card = button.closest(".product-card");
+
+    let viewButton = card
+        ? card.querySelector(".view-cart-button")
+        : null;
+
+    if (!viewButton) {
+        viewButton = document.createElement("button");
+        viewButton.type = "button";
+        viewButton.className = "view-cart-button";
+        viewButton.textContent = "View Cart 🛒";
+
+        viewButton.addEventListener("click", function(event) {
+            event.stopPropagation();
+            goToCart();
+        });
+
+        if (card) {
+            card.appendChild(viewButton);
+        } else {
+            button.insertAdjacentElement("afterend", viewButton);
+        }
+    }
+
+    viewButton.style.display = "inline-block";
+
+    setTimeout(function() {
+        button.textContent = "Add to Cart";
+        button.disabled = false;
+    }, 1800);
+}
+
+// =====================================
 // DISPLAY PRODUCTS
 // =====================================
 
@@ -110,7 +169,9 @@ function displayProducts() {
             <h3></h3>
             <p>Rs. ${Number(product.price).toLocaleString()}</p>
             <p class="stock-status"></p>
-            <button type="button">Add to Cart</button>
+            <button type="button" class="add-cart-button">
+                Add to Cart
+            </button>
         `;
 
         card.querySelector("h3").textContent = product.name;
@@ -120,7 +181,7 @@ function displayProducts() {
                 ? "In Stock: " + product.stock
                 : "Out of Stock";
 
-        const button = card.querySelector("button");
+        const button = card.querySelector(".add-cart-button");
 
         if (Number(product.stock) <= 0) {
             button.disabled = true;
@@ -129,7 +190,16 @@ function displayProducts() {
 
         button.addEventListener("click", event => {
             event.stopPropagation();
-            addToCart(product.name, product.price, product.image);
+
+            const added = addToCart(
+                product.name,
+                product.price,
+                product.image
+            );
+
+            if (added) {
+                showAddedButton(button);
+            }
         });
 
         card.addEventListener("click", () => {
@@ -298,7 +368,30 @@ function showProduct(name, price, image, description) {
         stock > 0 ? "Add to Cart 🛒" : "Out of Stock";
 
     detailButton.onclick = function() {
-        addToCart(name, price, image);
+        const added = addToCart(name, price, image);
+
+        if (added) {
+            detailButton.textContent = "Added to Cart ✓";
+
+            let viewButton = document.getElementById("detail-view-cart");
+
+            if (!viewButton) {
+                viewButton = document.createElement("button");
+                viewButton.id = "detail-view-cart";
+                viewButton.type = "button";
+                viewButton.textContent = "View Cart 🛒";
+
+                viewButton.addEventListener("click", goToCart);
+
+                detailButton.insertAdjacentElement("afterend", viewButton);
+            }
+
+            viewButton.style.display = "inline-block";
+
+            setTimeout(function() {
+                detailButton.textContent = "Add to Cart 🛒";
+            }, 1800);
+        }
     };
 
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -331,7 +424,6 @@ if (orderForm) {
         const submitButton = orderForm.querySelector('[type="submit"]');
         const checkoutMessage = document.getElementById("checkout-message");
 
-        // CHECK LOGIN
         const user = auth.currentUser;
 
         if (!user) {
@@ -365,7 +457,6 @@ if (orderForm) {
             return;
         }
 
-        // CHECK CURRENT STOCK
         for (const item of cart) {
             const product = products.find(p => p.name === item.name);
 
@@ -378,7 +469,6 @@ if (orderForm) {
             }
         }
 
-        // PREPARE ORDER ITEMS
         const orderItems = cart.map(item => ({
             name: item.name,
             price: Number(item.price),
@@ -401,7 +491,6 @@ if (orderForm) {
         }
 
         try {
-            // CREATE ORDER
             const order = {
                 userId: user.uid,
                 customerName,
@@ -413,12 +502,9 @@ if (orderForm) {
                 createdAt: firebase.firestore.FieldValue.serverTimestamp()
             };
 
-            // SAVE TO FIRESTORE
             const orderRef = await db.collection("orders").add(order);
 
-            // CLEAR CART AFTER SUCCESS
             clearCart();
-
             orderForm.reset();
 
             if (checkoutMessage) {
@@ -434,7 +520,6 @@ if (orderForm) {
                 "\n\nYou can view your order in My Account."
             );
 
-            // GO TO CUSTOMER ACCOUNT
             window.location.href = "account.html";
 
         } catch (error) {
@@ -525,11 +610,9 @@ function filterCategory(category) {
 // WEBSITE START
 // =====================================
 
-// UPDATE CUSTOMER HEADER
 auth.onAuthStateChanged(function(user) {
     updateCustomerHeader(user);
 
-    // Prefill customer name when logged in
     const nameInput = document.getElementById("customer-name");
 
     if (user && nameInput && user.displayName && !nameInput.value) {
@@ -537,6 +620,5 @@ auth.onAuthStateChanged(function(user) {
     }
 });
 
-// INITIALIZE WEBSITE
 updateCart();
 loadProductsFromFirebase();
