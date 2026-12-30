@@ -164,12 +164,12 @@ nav a:hover,
 }
 
 /* =====================================
-   HERO - FIRST SCREENSHOT DESIGN
+   HERO
 ===================================== */
 
 .hero {
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     isolation: isolate;
     width: 100%;
     min-height: 500px;
@@ -182,39 +182,18 @@ nav a:hover,
     text-align: left;
 }
 
-/* LEFT GREEN SHAPE ONLY */
-
 .hero::before {
     content: "";
     position: absolute;
     z-index: -1;
-    top: 0;
-    left: 0;
-    width: 48%;
-    height: 100%;
+    top: -170px;
+    left: -100px;
+    width: 58%;
+    height: 570px;
     background: var(--hero-decoration);
-    border-radius: 0 0 65% 0;
+    border-radius: 50%;
+    pointer-events: none;
 }
-
-/* REMOVE RIGHT SIDE SHAPES */
-
-.hero::after {
-    display: none !important;
-    content: none !important;
-}
-
-.hero-decoration {
-    display: none !important;
-    visibility: hidden !important;
-    background: none !important;
-    box-shadow: none !important;
-}
-
-.hero-image-box {
-    display: none !important;
-}
-
-/* HERO CONTENT */
 
 .hero-content {
     display: block;
@@ -275,8 +254,33 @@ nav a:hover,
 }
 
 /* =====================================
-   HERO SMALL CARD
+   HERO RIGHT ROUND DECORATION
 ===================================== */
+
+.hero-decoration {
+    display: block !important;
+    position: absolute;
+    z-index: -1;
+    top: 220px;
+    right: -80px;
+    width: 430px;
+    height: 430px;
+    border-radius: 50%;
+    background: var(--hero-decoration);
+    pointer-events: none;
+}
+
+.hero-image-box {
+    height: 440px;
+    border-radius: 180px 180px 15px 15px;
+    overflow: hidden;
+}
+
+.hero-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 
 .hero-small-card {
     position: absolute;
@@ -1720,15 +1724,13 @@ textarea::placeholder {
         margin-right: auto;
     }
 
-    .hero::before {
-        width: 100%;
-        height: 100%;
-    }
-
-    .hero::after,
-    .hero-decoration,
-    .hero-image-box {
-        display: none !important;
+    .hero-decoration {
+        display: block !important;
+        width: 260px;
+        height: 260px;
+        top: auto;
+        right: -90px;
+        bottom: -100px;
     }
 
     .about-section {
