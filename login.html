@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LittleOrbs | Customer Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            LittleOrbs<span>.</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="register.html">Create Account</a>
+        </nav>
+    </header>
+
+    <section class="shop">
+
+        <h1>Welcome Back 🌿</h1>
+
+        <p>Login to your LittleOrbs account.</p>
+
+        <div class="admin-form">
+
+            <label for="customer-email">Email Address</label>
+
+            <input
+                type="email"
+                id="customer-email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+
+            <label for="customer-password">Password</label>
+
+            <input
+                type="password"
+                id="customer-password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button
+                type="button"
+                id="customer-login-button"
+                onclick="customerLogin()"
+            >
+                Login
+            </button>
+
+            <p id="customer-login-message"></p>
+
+            <p>
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+    <script src="firebase.js"></script>
+
+    <script src="customer-login.js"></script>
+
+</body>
+
+</html>
